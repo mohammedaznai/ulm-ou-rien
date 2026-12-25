@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-nom>Ulm ou rien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1326);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#5a6078,#a3a9c4);
+--deep:#1b2366;--deep2:light-dark(#eef0ff,#181f45);--line:light-dark(#e3e5f0,#283058);--acc:#ff5a36;--card:light-dark(#fff,#151b38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff}
+nav{display:flex;align-items:center;gap:20px;padding:16px 0;flex-wrap:wrap}
+.logo{font-family:Sora;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--acc);font-size:15px}
+nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav .links a{text-decoration:none;opacity:.85;font-weight:500}
+nav .links a:hover{opacity:1;text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;padding:48px 0 64px;align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.hero p{font-size:17px;opacity:.88;max-width:34em;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:600}
+.btn.a{background:var(--acc);color:#fff}.btn.b{border-color:rgba(255,255,255,.4);color:#fff;background:none}
+.stats{display:flex;gap:32px;margin-top:34px;flex-wrap:wrap}
+.stats div{font-size:14px;opacity:.8}.stats strong{display:block;font:700 28px Sora;opacity:1}
+/* copie (picture) */
+.copie{background:#fdfdfb;color:#1a1d2e;border-radius:6px;padding:28px 30px 30px 58px;position:relative;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:rotate(1.2deg);
+background-image:linear-gradient(#fdfdfb 0 0),repeating-linear-gradient(transparent 0 31px,#cfe0f5 31px 32px);background-size:100% 64px,100% 100%;background-repeat:no-repeat,repeat}
+.copie::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:#f2a09a}
+.copie .tag{display:inline-block;font-size:12px;font-weight:600;background:var(--deep);color:#fff;padding:3px 9px;border-radius:20px;margin-right:6px}
+.copie h3{font-size:19px;margin:14px 0 12px}
+.copie .q{font-weight:600;color:var(--deep);margin-top:14px}
+.copie .ok{color:#d23b1a;font-weight:600}
+.copie .katex-display{margin:.5em 0}
+.copie .note{position:absolute;right:-10px;top:-14px;background:var(--acc);color:#fff;font:700 15px Sora;padding:8px 12px;border-radius:8px;transform:rotate(4deg)}
+/* sections */
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:44em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.cc{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
+.cc:hover,.cc.on{border-color:var(--acc)}.cc:hover{transform:translateY(-2px)}
+.cc h3{font-size:22px;margin-bottom:6px}.cc p{margin:0;color:var(--mute);font-size:14px}
+.cc .n{display:block;margin-top:14px;font:700 15px Sora;color:var(--acc)}
+.mat{background:var(--deep2)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mc{border-radius:14px;padding:24px;color:#fff;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:0;text-align:left;font:inherit}
+.mc h3{font-size:26px}.mc span{opacity:.85;font-size:14px}
+.mc .f{font-size:20px;opacity:.95}
+/* explorer */
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.bar input,.bar select{min-height:46px;font:inherit;font-size:16px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.bar input{flex:1 1 260px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card)}
+.row h3{font-size:17px;font-family:Inter;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:13px;padding:2px 9px;border-radius:20px;background:var(--deep2);color:var(--ink)}
+.chip.c{background:var(--acc);color:#fff}
+.row .btn{background:var(--deep);color:#fff;min-height:44px}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+.ex{font-size:13px;color:var(--mute);margin-top:12px}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--acc)}
+.lv{font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:6px}
+.chip.x{background:none;border:1px dashed var(--line);color:var(--mute)}
+.row .btn.off{background:var(--deep2);color:var(--mute);cursor:default}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.lgrid div{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.lgrid h3{font-size:18px;margin:10px 0 4px}.lgrid p{margin:0;color:var(--mute);font-size:14px}
+/* how */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;counter-reset:s}
+.steps div{border-top:3px solid var(--acc);padding-top:14px}
+.steps h3{font-size:18px;margin-bottom:6px}.steps p{margin:0;color:var(--mute)}
+footer{background:var(--deep);color:#fff;padding:36px 0;font-size:14px}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{opacity:.75;margin:4px 0 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);gap:40px}.copie{transform:none;padding-left:48px}.copie::before{left:32px}nav .links{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="w">
+  <nav>
+   <a class="logo" href="#"><b>∂</b><span data-nom>Ulm ou rien</span></a>
+   <div class="links"><a href="#concours">Concours</a><a href="#matieres">Matières</a><a href="#sujets">Tous les sujets</a><a href="flashcards.html">Flashcards</a><a href="colles.html">Colles</a><a href="#niveaux">Niveaux</a></div>
+  </nav>
+  <div class="hero">
+   <div>
+    <h1>Les corrigés détaillés des concours.</h1>
+    <p>X-ENS, Centrale, CCINP : chaque sujet de maths, physique, SI et informatique, corrigé question par question, classé par concours, filière, année et chapitre.</p>
+    <div class="cta"><a class="btn a" href="#sujets">Trouver un sujet</a><a class="btn b" href="flashcards.html">Réviser avec les flashcards</a></div>
+    <div class="stats"><div><strong id="nb">5</strong>sujets corrigés</div><div><strong>4</strong>niveaux</div><div><strong>4</strong>matières</div><div><strong>MP · PC · PSI</strong>filières</div></div>
+   </div>
+   <article class="copie" aria-label="Extrait d'un corrigé">
+    <span class="note">Q3 ✓</span>
+    <span class="tag">Exemple</span><span class="tag">Maths · MP</span>
+    <h3>Intégrale de Gauss et fonction Γ</h3>
+    <div class="q">3. Montrer que \(\Gamma(\tfrac12)=\sqrt{\pi}\).</div>
+    <div>Le changement de variable \(t=u^2\), de classe \(\mathcal C^1\) et bijectif de \(]0,+\infty[\) sur lui-même, donne&nbsp;:</div>
+    $$\Gamma\!\left(\tfrac12\right)=\int_0^{+\infty}\frac{e^{-t}}{\sqrt t}\,dt=2\int_0^{+\infty}e^{-u^2}\,du$$
+    <div>Or \(\displaystyle\int_0^{+\infty}e^{-u^2}du=\frac{\sqrt\pi}{2}\) (question 2), d'où <span class="ok">\(\Gamma(\tfrac12)=\sqrt\pi\).</span></div>
+   </article>
+  </div>
+ </div>
+</header>
+
+<section id="concours"><div class="w">
+ <h2>Choisir un concours</h2>
+ <p class="sub">Cliquez sur un concours pour filtrer la liste des sujets.</p>
+ <div class="grid" id="cgrid"></div>
+</div></section>
+
+<section id="matieres" class="mat"><div class="w">
+ <h2>Choisir une matière</h2>
+ <p class="sub">Chaque corrigé est découpé par chapitre du programme, pour réviser un thème précis.</p>
+ <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<section id="sujets"><div class="w">
+ <h2>Tous les sujets</h2>
+ <p class="sub">Filtrez par concours, matière, filière, année ou niveau de difficulté, ou cherchez un chapitre (« intégrales », « mécanique »…).</p>
+ <div class="bar">
+  <input id="q" type="search" placeholder="Chercher un chapitre, un thème…" aria-label="Recherche">
+  <select id="fc" aria-label="Concours"></select>
+  <select id="fm" aria-label="Matière"></select>
+  <select id="ff" aria-label="Filière"></select>
+  <select id="fa" aria-label="Année"></select>
+  <select id="fn" aria-label="Niveau"></select>
+ </div>
+ <div class="list" id="list"></div>
+</div></section>
+
+<section id="reviser" class="mat"><div class="w">
+ <h2>Réviser le cours</h2>
+ <p class="sub">Avant un sujet, ou la veille d'une colle.</p>
+ <div class="grid">
+  <a class="cc" style="text-decoration:none" href="flashcards.html"><h3>Flashcards</h3><p>Théorèmes, hypothèses et formules à connaître par cœur, par chapitre. Chaque sujet renvoie vers ses cartes.</p><span class="n">74 cartes</span></a>
+  <a class="cc" style="text-decoration:none" href="colles.html"><h3>Colles</h3><p>Questions de cours démontrées et exercices d'oral, avec indication, corrigé complet et tirage au hasard.</p><span class="n">38 colles</span></a>
+ </div>
+</div></section>
+
+<section id="niveaux"><div class="w">
+ <h2>Quatre niveaux de difficulté</h2>
+ <p class="sub">Chaque sujet reçoit un niveau, et chaque partie du corrigé aussi, pour savoir par où commencer.</p>
+ <div class="lgrid" id="lgrid"></div>
+</div></section>
+
+<footer><div class="w">
+ <div><strong data-nom>Ulm ou rien</strong><p>Corrigés de concours des classes préparatoires.</p></div>
+ <div><p>Les énoncés appartiennent à leurs concours respectifs.</p></div>
+</div></footer>
+<script src="nom.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const CONCOURS=[
+ {id:"X-ENS",d:"Polytechnique et Écoles normales supérieures. Les sujets les plus exigeants."},
+ {id:"Centrale",d:"Centrale-Supélec. Sujets riches, souvent appliqués."},
+ {id:"CCINP",d:"Concours commun INP. Idéal pour s'entraîner sur les classiques."},
+ {id:"Devoirs",d:"Devoirs surveillés de prépa, dans l'esprit des concours."}];
+const MATIERES=[
+ {id:"Maths",c:"#1b2366",f:"\\(\\displaystyle\\sum_{n\\ge1}\\frac1{n^2}=\\frac{\\pi^2}6\\)",d:"Algèbre, analyse, probabilités"},
+ {id:"Physique",c:"#c2381b",f:"\\(\\vec F=m\\,\\vec a\\)",d:"Mécanique, électromagnétisme, thermo, optique"},
+ {id:"SI",c:"#0f6b78",f:"\\(H(p)=\\dfrac{K}{1+\\tau p}\\)",d:"Asservissements, mécanique, cinématique"},
+ {id:"Informatique",c:"#5b3a8c",f:"\\(O(n\\log n)\\)",d:"Algorithmique, OCaml, automates, graphes"}];
+// Exemple : un objet = un sujet. Plus tard, un fichier par sujet.
+const NIVEAUX=[
+ {n:1,t:"Accessible",d:"Questions de cours et applications directes. Pour démarrer."},
+ {n:2,t:"Classique",d:"Le niveau CCINP : méthodes standard bien enchaînées."},
+ {n:3,t:"Exigeant",d:"Centrale : longs raisonnements, idées à trouver."},
+ {n:4,t:"Très difficile",d:"ENS, X : sujets de recherche guidée, le plus haut niveau."}];
+// Un objet = un sujet. url = page du corrigé (vide pour les exemples).
+const SUJETS=[
+ {c:"Centrale",m:"Physique",f:"MP",a:2018,n:2,t:"Physique-chimie 2 : la géophysique de la Terre",ch:["Gravitation","Théorème de Gauss","Mécanique","Oscillateurs","Conduction électrique"],url:"sujets/centrale/2018/mp-physique-chimie-2.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2018,n:2,t:"Physique-chimie 1 : la couronne solaire",ch:["Thermodynamique statistique","Ondes électromagnétiques","Plasma","Conduction thermique","Mécanique céleste","Cinétique chimique","Thermochimie"],url:"sujets/centrale/2018/mp-physique-chimie-1.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2018,n:2,t:"Informatique commune : simulation de la cinétique d'un gaz parfait",ch:["Simulation","Python","Complexité","Dichotomie","Listes triées","SQL"],url:"sujets/centrale/2018/mp-info-commune.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2018,n:2,t:"Option informatique : le jeu Ricochet Robots",ch:["Dichotomie","Tri","Tables de hachage","Files","Graphes","Parcours en largeur","OCaml"],url:"sujets/centrale/2018/mp-info.html"},
+ {c:"CCINP",m:"SI",f:"MP",a:2019,n:2,t:"SI : la réplique du sismomètre martien InSight",ch:["Géométrie et cinématique","Statique","Dynamique","Moteur à courant continu","Asservissements","Python","SQL"],url:"sujets/ccinp/2019/mp-si.html"},
+ {c:"CCINP",m:"Informatique",f:"MP",a:2019,n:2,t:"Inversions, racine carrée d'un langage et mots sans carré",ch:["Tri","Permutations","Automates","Langages rationnels","Mots","Diviser pour régner","Python","OCaml"],url:"sujets/ccinp/2019/mp-info.html"},
+ {c:"CCINP",m:"Physique",f:"MP",a:2019,n:2,t:"Physique-chimie : la température, les sens et le lait du mouton",ch:["Diffusion thermique","Oscillateurs","Optique géométrique","Oxydoréduction","Cinétique chimique","Thermochimie"],url:"sujets/ccinp/2019/mp-physique-chimie.html"},
+ {c:"Centrale",m:"SI",f:"MP",a:2019,n:2,t:"SI : mise à l'eau d'un robot sous-marin",ch:["Diagramme de Bode","Cinématique","Statique","Dynamique","Énergétique","Asservissement"],url:"sujets/centrale/2019/mp-si.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2019,n:2,t:"Informatique commune : élasticité d'un brin d'ADN",ch:["Traitement d'image","Récursivité","Dérivation numérique","Méthode de Newton","Simulation de Monte-Carlo"],url:"sujets/centrale/2019/mp-info-commune.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2019,n:2,t:"Option informatique : code de Gray et combinaisons",ch:["Code de Gray","Récursivité","Listes OCaml","Circuits logiques","Dénombrement","Combinaisons"],url:"sujets/centrale/2019/mp-info.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2019,n:2,t:"Physique-chimie 2 : empreintes digitales et déchets radioactifs",ch:["Optique géométrique","Ondes électromagnétiques","Mécanique quantique","Diffusion thermique","Électrochimie"],url:"sujets/centrale/2019/mp-physique-chimie-2.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2019,n:2,t:"Physique-chimie 1 : vie et mort d'un photon",ch:["Mécanique quantique","Force centrale","Optique ondulatoire","Circuits couplés"],url:"sujets/centrale/2019/mp-physique-chimie-1.html"},
+ {c:"CCINP",m:"SI",f:"MP",a:2020,n:2,t:"Sciences industrielles : le gyropode Hublex",ch:["Cinématique","Dynamique","Asservissement","SQL","Python"],url:"sujets/ccinp/2020/mp-si.html"},
+ {c:"CCINP",m:"Informatique",f:"MP",a:2020,n:2,t:"Informatique : Sheffer, Freudenthal, mots de Lyndon et de de Bruijn",ch:["Logique","Python","OCaml","Mots","Graphes"],url:"sujets/ccinp/2020/mp-info.html"},
+ {c:"CCINP",m:"Physique",f:"MP",a:2020,n:2,t:"Physique-chimie : supports, adhérence ou pas ?",ch:["Mécanique","Frottements","Thermodynamique","Thermochimie","Transferts thermiques"],url:"sujets/ccinp/2020/mp-physique-chimie.html"},
+ {c:"Centrale",m:"SI",f:"MP",a:2020,n:2,t:"SI : voile solaire de la Seine Musicale",ch:["Mécanique","Asservissements","Schéma-blocs","Énergétique"],url:"sujets/centrale/2020/mp-si.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2020,n:2,t:"Physique-chimie 2 : Proxima du Centaure",ch:["Optique géométrique","Interférences","Ondes électromagnétiques","Mécanique","Thermochimie"],url:"sujets/centrale/2020/mp-physique-chimie-2.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2020,n:2,t:"Physique-chimie 1 : l'énergie électrique d'origine nucléaire",ch:["Diffusion thermique","Thermodynamique","Machines thermiques","Cristallographie","Radioactivité"],url:"sujets/centrale/2020/mp-physique-chimie-1.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2020,n:2,t:"Informatique commune : photomosaïque (images, SQL)",ch:["Python","Numpy","Images","Complexité","SQL"],url:"sujets/centrale/2020/mp-info-commune.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2020,n:2,t:"Option informatique : un système de vote",ch:["Graphes","Floyd-Warshall","Logique","SAT","OCaml"],url:"sujets/centrale/2020/mp-info.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2022,n:3,t:"Option informatique : automates et expressions rationnelles",ch:["Automates","Expressions rationnelles","Diviser pour régner","Complexité","OCaml"],url:"sujets/centrale/2022/mp-info.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2025,n:3,t:"Physique et SI : exosquelette de bras, flambage et cristal liquide",ch:["Dynamique du solide","Asservissements","Énergie élastique","Instabilités"],url:"sujets/x-ens/2025/mp-physique-si.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2025,n:2,t:"Informatique B : le jeu de Röckse, un chemin de poids minimal",ch:["Python","Récursivité","Algorithme glouton","Programmation dynamique"],url:"sujets/x-ens/2025/mp-info-b.html"},
+ {c:"CCINP",m:"SI",f:"MP",a:2021,n:2,t:"Une échographie à distance, avec un robot",ch:["Cinématique","Asservissements","Énergétique","Python"],url:"sujets/ccinp/2021/mp-si.html"},
+ {c:"CCINP",m:"Informatique",f:"MP",a:2021,n:2,t:"Partitions non croisées, clauses de Horn et classes sylvestres",ch:["Combinatoire","Logique","Arbres binaires de recherche","Langages","Python","OCaml"],url:"sujets/ccinp/2021/mp-info.html"},
+ {c:"CCINP",m:"Physique",f:"MP",a:2021,n:2,t:"La physique de Fast and Furious",ch:["Mécanique du solide","Effet Doppler","Thermodynamique","Cinétique chimique","Physique quantique"],url:"sujets/ccinp/2021/mp-physique-chimie.html"},
+ {c:"CCINP",m:"SI",f:"MP",a:2022,n:2,t:"Exolift, une aide pour monter aux éoliennes",ch:["Python","SQL","Asservissements","Dynamique","Adhérence"],url:"sujets/ccinp/2022/mp-si.html"},
+ {c:"CCINP",m:"Informatique",f:"MP",a:2022,n:2,t:"Automates augmentés, tas binomiaux et énumération des fractions",ch:["Automates","Tas binomial","Arbres","Complexité","Dénombrabilité","OCaml"],url:"sujets/ccinp/2022/mp-info.html"},
+ {c:"CCINP",m:"Physique",f:"MP",a:2022,n:2,t:"Le piéton de l'espace",ch:["Satellites et fusées","Plasma","Réseau d'antennes","Diffusion thermique","Thermochimie","Cristallographie"],url:"sujets/ccinp/2022/mp-physique-chimie.html"},
+ {c:"CCINP",m:"Informatique",f:"MP",a:2023,n:2,t:"Sélection rapide, célébrités et automates",ch:["Listes en OCaml","Complexité","Graphes","Automates"],url:"sujets/ccinp/2023/mp-info.html"},
+ {c:"CCINP",m:"Physique",f:"MP",a:2023,n:2,t:"Le soleil a rendez-vous avec la pluie",ch:["Mécanique","Électrostatique","Optique géométrique","Interférences","Oxydoréduction"],url:"sujets/ccinp/2023/mp-physique-chimie.html"},
+ {c:"CCINP",m:"Informatique",f:"MP",a:2024,n:2,t:"Coloration, satisfiabilité et recherche de motifs",ch:["Coloration de graphes","Logique et satisfiabilité","Automates","Recherche de motifs"],url:"sujets/ccinp/2024/mp-info.html"},
+ {c:"CCINP",m:"Physique",f:"MP",a:2024,n:2,t:"Physique-chimie : bienvenue dans les Landes, pins, échasses et crème solaire",ch:["Analogie électrique","Changements d'état","Thermochimie","Mécanique du solide","Acides et bases","Effet de peau","Oxydoréduction"],url:"sujets/ccinp/2024/mp-physique-chimie.html"},
+ {c:"CCINP",m:"Informatique",f:"MP",a:2025,n:2,t:"Partager un réseau : arbre couvrant maximal et jeu à deux joueurs",ch:["SQL","Graphes","Arbre couvrant","Algorithme de Borůvka","OCaml","Jeux et MinMax"],url:"sujets/ccinp/2025/mp-info.html"},
+ {c:"CCINP",m:"Physique",f:"MP",a:2025,n:2,t:"Physique-chimie : le synchrotron SOLEIL et la batterie au plomb",ch:["Électromagnétisme","Rayonnement dipolaire","Relativité","Interférences","Cristallographie","Électrochimie"],url:"sujets/ccinp/2025/mp-physique-chimie.html"},
+ {c:"CCINP",m:"Physique",f:"MP",a:2026,n:2,t:"Physique-chimie : notre Terre, de la pesanteur au magnétisme",ch:["Gravitation","Interférences","Thermochimie","Acides et bases","Diffusion thermique","Dipôle magnétique"],url:"sujets/ccinp/2026/mp-physique-chimie.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2021,n:2,t:"Informatique commune : lancer de rayons (images de synthèse, SQL)",ch:["Python","Numpy","Géométrie","Complexité","SQL"],url:"sujets/centrale/2021/mp-info-commune.html"},
+ {c:"Centrale",m:"SI",f:"MP",a:2021,n:2,t:"Stationnement automatique : garer une voiture en créneau",ch:["Cinématique","Énergétique","Identification","Asservissement","Correcteur PI"],url:"sujets/centrale/2021/mp-si.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2021,n:2,t:"Physique-chimie 2 : purifier l'eau d'une centrale nucléaire",ch:["Cristallographie","Thermochimie","Titrage","Interférences et réseaux","Électromagnétisme","Plasma"],url:"sujets/centrale/2021/mp-physique-chimie-2.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2021,n:2,t:"Physique-chimie 1 : la ruée vers l'or (nanoparticules)",ch:["Thermochimie","Physique statistique","Diffusion thermique","Ondes dans un plasma","Électrostatique"],url:"sujets/centrale/2021/mp-physique-chimie-1.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2021,n:3,t:"Option informatique : arbres couvrants et pavages",ch:["Graphes","Arbres","Union-find","Algorithmes probabilistes","OCaml"],url:"sujets/centrale/2021/mp-info.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2021,n:3,t:"Physique : thermodynamique de l'atmosphère",ch:["Thermodynamique","Statique des fluides","Changements d'état","Machines thermiques","Rayonnement"],url:"sujets/x-ens/2021/mp-physique.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2022,n:3,t:"Physique et SI : semi-conducteurs, diode, transistor et amplificateur",ch:["Électrostatique","Diffusion","Thermodynamique","Électronique","SI","Contre-réaction"],url:"sujets/x-ens/2022/mp-physique-si.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2022,n:3,t:"Flexion et flambage de systèmes mécaniques",ch:["Magnétostatique","Mécanique du solide","Énergie et stabilité","Élasticité","Oscillations"],url:"sujets/x-ens/2022/mp-physique.html"},
+ {c:"Centrale",m:"SI",f:"MP",a:2022,n:2,t:"Sled : étudier le « coup du lapin »",ch:["Dynamique","Énergétique","Asservissement","Correcteur PI","Python"],url:"sujets/centrale/2022/mp-si.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2022,n:2,t:"Physique-chimie 2 : bouées houlographes Waverider",ch:["Corrosion","Oxydoréduction","Mécanique","Filtrage","Magnétostatique","Induction"],url:"sujets/centrale/2022/mp-physique-chimie-2.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2022,n:2,t:"Physique-chimie 1 : centres de données",ch:["Diffusion thermique","Thermodynamique","Mécanique du point","Ondes dans un plasma","Oxydoréduction","Thermochimie"],url:"sujets/centrale/2022/mp-physique-chimie-1.html"},
+ {c:"CCINP",m:"SI",f:"MP",a:2026,n:2,t:"Bering, le robot de marquage",ch:["Cinématique","Dynamique","Matrice d'inertie","Asservissement","Correcteur à avance de phase","Diagramme d'états","Python"],url:"sujets/ccinp/2026/mp-si.html"},
+ {c:"Centrale",m:"SI",f:"MP",a:2026,n:2,t:"Option SI : tour British Airways i360",ch:["Cinématique","Roulement sans glissement","Énergétique","Asservissement","Correcteur PI","Bilan énergétique"],url:"sujets/centrale/2026/mp-si.html"},
+ {c:"CCINP",m:"Informatique",f:"MP",a:2026,n:2,t:"Karatsuba, tries et logique implicationnelle",ch:["Diviser pour régner","Complexité","Arbres","Automates","Déduction naturelle","OCaml","Python"],url:"sujets/ccinp/2026/mp-info.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2026,n:3,t:"Physique et SI : sur les satellites d’étude du Soleil",ch:["Ondes","Gravitation","Mécanique","Stabilité","SI","Dynamique des solides","Asservissements"],url:"sujets/x-ens/2026/mp-physique-si.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2026,n:3,t:"Physique : ondes mécaniques dans une plaque élastique",ch:["Ondes","Mécanique du point","Interférences","Électronique"],url:"sujets/x-ens/2026/mp-physique.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2026,n:2,t:"Physique-chimie 2 : microscopie thermique à sonde locale",ch:["Oxydoréduction","Thermodynamique","Diffusion","Électronique"],url:"sujets/centrale/2026/mp-physique-chimie-2.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2026,n:2,t:"Physique-chimie 1 : spectroscopie rovibrationnelle et laser",ch:["Physique quantique","Électromagnétisme","Optique","Cinétique","Laser"],url:"sujets/centrale/2026/mp-physique-chimie-1.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2026,n:2,t:"Option informatique : coloriages (lexèmes, graphes, planarité)",ch:["Automates","Graphes","Complexité","Files","OCaml"],url:"sujets/centrale/2026/mp-info.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2026,n:2,t:"Informatique B : cycles et unification dans un graphe",ch:["Python","Graphes","Parcours en profondeur","Mémoïsation","SQL"],url:"sujets/x-ens/2026/mp-info-b.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2026,n:2,t:"Informatique A : bases de données de vecteurs",ch:["Listes chaînées","Graphes","Complexité","Probabilités","OCaml"],url:"sujets/x-ens/2026/mp-info-a.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2022,n:2,t:"Informatique commune : modélisations autour de la Formule 1 (listes, tracé, temps au tour, SQL)",ch:["Python","Listes","Numpy","Algorithmes gloutons","Complexité","SQL"],url:"sujets/centrale/2022/mp-info-commune.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2022,n:2,t:"Informatique B : spéléo-logique, inondation d'une grotte (listes, pile, arbre de rectangles)",ch:["Python","Listes","Piles","Arbres","Complexité"],url:"sujets/x-ens/2022/mp-info-b.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2022,n:3,t:"Informatique A : différentiation algorithmique (parenthésage optimal, propagation avant et arrière, triangulation de polygones)",ch:["Programmation dynamique","Matrices","Graphes","Géométrie algorithmique","Complexité","OCaml"],url:"sujets/x-ens/2022/mp-info-a.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2023,n:3,t:"Physique et SI : laser continu (cavité, atome à deux niveaux, gain) et asservissement de sa fréquence",ch:["Ondes électromagnétiques","Mécanique quantique","Laser","SI","Asservissements","Correcteurs"],url:"sujets/x-ens/2023/mp-physique-si.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2023,n:2,t:"Informatique B : gestion de versions de grands textes (différentiels, distance d'édition, Dijkstra et A*)",ch:["Python","Dictionnaires","Programmation dynamique","Graphes","Complexité"],url:"sujets/x-ens/2023/mp-info-b.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2023,n:3,t:"Informatique A : compression entropique (Huffman, arbres canoniques et alphabétiques, codage arithmétique)",ch:["Arbres binaires","Algorithmes gloutons","Programmation dynamique","Complexité","OCaml"],url:"sujets/x-ens/2023/mp-info-a.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2023,n:3,t:"Physique : fusion thermonucléaire dans le Soleil, machine thermique à puissance maximale",ch:["Mécanique quantique","Effet tunnel","Physique statistique","Thermodynamique","Machines thermiques"],url:"sujets/x-ens/2023/mp-physique.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2023,n:2,t:"Physique-chimie 2 : péritios et four à micro-ondes, chlorate de potassium",ch:["Ondes électromagnétiques","Interférences","Polarisation","Propagation dans un plasma","Conducteurs et effet de peau","Mesures et incertitudes","Oxydoréduction","Diagrammes potentiel-pH","Thermochimie"],url:"sujets/centrale/2023/mp-physique-chimie-2.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2023,n:3,t:"Physique-chimie 1 : atténuer le changement climatique (point de Lagrange L1, rénovation énergétique)",ch:["Mécanique en référentiel non galiléen","Optique géométrique","Cristallographie","Électrochimie","Thermodynamique","Machines thermiques","Méthodes numériques"],url:"sujets/centrale/2023/mp-physique-chimie-1.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2023,n:3,t:"Option informatique : langages, ensembles d'entiers denses, arbres de van Emde Boas",ch:["Langages réguliers","Automates","Arbres binaires de recherche","Complexité","OCaml"],url:"sujets/centrale/2023/mp-info.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2024,n:3,t:"Physique et SI : rebonds d'une balle sur une surface vibrante ; le Delthaptic (robots Delta)",ch:["Mécanique","Oscillateurs","Suites récurrentes","Stabilité","SI","Cinématique","Dynamique des solides"],url:"sujets/x-ens/2024/mp-physique-si.html"},
+ {c:"X-ENS",m:"Physique",f:"MP",a:2024,n:3,t:"Physique : le champ électromagnétique, du classique au quantique (corps noir, effet photoélectrique, photons)",ch:["Induction","Électromagnétisme","Ondes","Physique statistique","Physique quantique","Probabilités"],url:"sujets/x-ens/2024/mp-physique.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2024,n:2,t:"Informatique B : logimage (recherche exhaustive, programmation dynamique)",ch:["Python","Récursivité","Complexité","Programmation dynamique"],url:"sujets/x-ens/2024/mp-info-b.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2024,n:3,t:"Informatique A : arbres AVL et localisation d'un point dans le plan",ch:["Arbres","AVL","OCaml","Complexité","Géométrie algorithmique","Persistance"],url:"sujets/x-ens/2024/mp-info-a.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2024,n:3,t:"Option informatique : optimisation de réseau (arbres couvrants, arbres de Steiner)",ch:["Graphes","Arbres couvrants","Tri","Logique","Complexité","Programmation dynamique","OCaml"],url:"sujets/centrale/2024/mp-info.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2024,n:2,t:"Physique-chimie 1 : quelques aspects du transport ferroviaire",ch:["Thermodynamique","Électrochimie","Cristallographie","Mécanique","Électronique"],url:"sujets/centrale/2024/mp-physique-chimie-1.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2024,n:2,t:"Physique-chimie 2 : de l'atome classique à l'atome quantique",ch:["Électrostatique","Mécanique","Rayonnement","Physique quantique","Interférences","Diffusion"],url:"sujets/centrale/2024/mp-physique-chimie-2.html"},
+ {c:"Centrale",m:"SI",f:"MP",a:2023,n:3,t:"Exosquelette lombaire : actionneur asservi en force",ch:["Cinématique","Énergétique","Asservissement","Correcteur PI","Python"],url:"sujets/centrale/2023/mp-si.html"},
+ {c:"Centrale",m:"SI",f:"MP",a:2024,n:3,t:"Arthromoteur : attelle du genou",ch:["Cinématique","Énergétique","Identification","Correcteur PI","Python"],url:"sujets/centrale/2024/mp-si.html"},
+ {c:"Centrale",m:"SI",f:"MP",a:2025,n:3,t:"Construction laser additive directe",ch:["Modèle géométrique","Dynamique","Linéarisation","Asservissement","Anticipation"],url:"sujets/centrale/2025/mp-si.html"},
+ {c:"CCINP",m:"SI",f:"MP",a:2023,n:2,t:"Contrôle d'une machine de forage",ch:["Statique","Dynamique","Asservissement","Correcteur PI","SQL","Python"],url:"sujets/ccinp/2023/mp-si.html"},
+ {c:"CCINP",m:"SI",f:"MP",a:2024,n:2,t:"Robot Skypod de préparation de commande",ch:["Cinématique","Énergétique","Asservissement","Correcteurs","Python","Graphes"],url:"sujets/ccinp/2024/mp-si.html"},
+ {c:"CCINP",m:"SI",f:"MP",a:2025,n:2,t:"Robot à géométrie variable B2P2",ch:["Statique","Dynamique","Asservissement","Correcteur PI","Python","SQL"],url:"sujets/ccinp/2025/mp-si.html"},
+ {c:"X-ENS",m:"Informatique",f:"MP",a:2025,n:3,t:"Informatique A : arbres de classification (Bayes, entropie, logique)",ch:["Probabilités","OCaml","Arbres","Glouton","Preuve de programmes","Logique"],url:"sujets/x-ens/2025/mp-info-a.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2025,n:2,t:"Physique-chimie 2 : faire l'image d'une exoplanète (interférences, lentille gravitationnelle, voile solaire)",ch:["Interférences","Incertitudes","Optique géométrique","Mécanique céleste","Python","Thermique"],url:"sujets/centrale/2025/mp-physique-chimie-2.html"},
+ {c:"Centrale",m:"Physique",f:"MP",a:2025,n:2,t:"Physique-chimie 1 : radar océanographique et protection côtière",ch:["Ondes","Effet Doppler","Électronique","Signal numérique","Électrochimie","Cristallographie"],url:"sujets/centrale/2025/mp-physique-chimie-1.html"},
+ {c:"Centrale",m:"Informatique",f:"MP",a:2025,n:3,t:"Option informatique : meilleurs itinéraires (tas, Pareto, automates, Dijkstra)",ch:["Tas","OCaml","Ordres","Automates","Graphes"],url:"sujets/centrale/2025/mp-info.html"},
+ {c:"Devoirs",m:"Maths",f:"MP/PSI",a:"DS 8",n:2,t:"DS 8 : une racine carrée de la primitivation",ch:["Algèbre linéaire","Intégrales à paramètres","Séries entières"],url:"sujets/devoirs/ds8-racine-primitivation.html"},
+ {c:"X-ENS",m:"Maths",f:"PSI",a:2021,n:3,t:"Maths : intégration et dérivation fractionnaires",ch:["Intégrales à paramètres","Transformée de Laplace","Séries entières","Intégrales"],url:"sujets/x-ens/2021/psi-maths.html"},
+ {c:"X-ENS",m:"Maths",f:"PSI",a:2013,n:2,t:"Maths (X-Cachan) : intégrales à paramètres et gaz raréfiés",ch:["Intégrales à paramètres","Séries entières","Intégrales"],url:"sujets/x-ens/2013/psi-maths.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2019,n:3,t:"Maths B : solutions de viscosité d'une équation de Hamilton-Jacobi",ch:["Calcul différentiel","Équations différentielles","Convexité","Topologie"],url:"sujets/x-ens/2019/mp-maths-b.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2018,n:3,t:"Maths B : problème de Sturm-Liouville, zéros et asymptotique des valeurs propres",ch:["Équations différentielles","Calcul différentiel","Développements asymptotiques"],url:"sujets/x-ens/2018/mp-maths-b.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2017,n:3,t:"Maths B : entropie, inégalité de Sobolev logarithmique et concentration",ch:["Intégrales à paramètre","Intégration","Probabilités"],url:"sujets/x-ens/2017/mp-maths-b.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2012,n:3,t:"Maths B : Cesàro, théorème de Kronecker et séries entières sur le cercle",ch:["Séries entières","Suites et séries","Analyse de Fourier"],url:"sujets/x-ens/2012/mp-maths-b.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2010,n:3,t:"Maths A : extremums liés et différentielle de l'exponentielle",ch:["Calcul différentiel","Algèbre linéaire","Exponentielle de matrices"],url:"sujets/x-ens/2010/mp-maths-a.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2008,n:3,t:"Maths A : équations différentielles de Sturm-Liouville",ch:["Équations différentielles","Topologie","Intégration"],url:"sujets/x-ens/2008/mp-maths-a.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2002,n:2,t:"Maths A : meilleure approximation par une constante, moyenne et médiane",ch:["Intégration","Convexité","Optimisation"],url:"sujets/x-ens/2002/mp-maths-a.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:1998,n:3,t:"Maths A : polylogarithmes, fonction zêta et sommes multiples",ch:["Séries entières","Séries de fonctions","Familles sommables","Intégration"],url:"sujets/x-ens/1998/mp-maths-a.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2023,n:3,t:"ENS Maths C : Arzelà-Ascoli, théorème de Peano et inclusions différentielles",ch:["Équations différentielles","Topologie","Suites de fonctions","Compacité"],url:"sujets/x-ens/2023/mp-maths-c.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2022,n:4,t:"ENS Maths C : séries entières, composition et linéarisation",ch:["Séries entières","Séries formelles","Suites récurrentes","Analyse complexe"],url:"sujets/x-ens/2022/mp-maths-c.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2020,n:3,t:"ENS Maths C : optimisation sous contraintes, KKT et algorithme d'Uzawa",ch:["Convexité","Calcul différentiel","Topologie","Optimisation"],url:"sujets/x-ens/2020/mp-maths-c.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2019,n:4,t:"ENS Maths C : convergence faible, transformée de Fourier et lemme div-rot",ch:["Espaces préhilbertiens","Intégrales à paramètre","Transformée de Fourier","Algèbre linéaire"],url:"sujets/x-ens/2019/mp-maths-c.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2017,n:3,t:"ENS Maths C : théorème de Fejér, équirépartition et nombres de Liouville",ch:["Séries de Fourier","Suites","Équirépartition","Approximation diophantienne"],url:"sujets/x-ens/2017/mp-maths-c.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2016,n:3,t:"ENS Maths C : contrôle des équations différentielles et de la chaleur",ch:["Équations différentielles","Algèbre linéaire","Séries entières","Classes de Gevrey"],url:"sujets/x-ens/2016/mp-maths-c.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2015,n:3,t:"ENS Maths C : méthode de Stein et théorème central limite",ch:["Probabilités","Intégrales à paramètre","Équations différentielles"],url:"sujets/x-ens/2015/mp-maths-c.html"},
+ {c:"Centrale",m:"Maths",f:"MP",a:2017,n:3,t:"Maths 1 : sur la partie symétrique d'une matrice",ch:["Matrices symétriques","Réduction","Algèbre linéaire"],url:"sujets/centrale/2017/mp-maths-1.html"},
+ {c:"Centrale",m:"Maths",f:"MP",a:2019,n:3,t:"Maths 1 : endomorphismes cycliques et décomposition de Frobenius",ch:["Réduction","Polynômes d'endomorphismes","Algèbre linéaire"],url:"sujets/centrale/2019/mp-maths-1.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2023,n:4,t:"ENS Maths D : anneaux de type fini et matrices de petit rang",ch:["Algèbre","Anneaux","Déterminants","Algèbre linéaire"],url:"sujets/x-ens/2023/mp-maths-d.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2015,n:4,t:"Maths A : valeurs propres enlacées et hexagone de Schur-Horn",ch:["Matrices symétriques","Polynômes","Réduction"],url:"sujets/x-ens/2015/mp-maths-a.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2013,n:4,t:"Maths A : opérateurs quantiques sur les suites à support fini",ch:["Algèbre linéaire","Racines de l'unité","Réduction"],url:"sujets/x-ens/2013/mp-maths-a.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2012,n:4,t:"Maths A : le groupe SU(2) et son algèbre de Lie",ch:["Exponentielle de matrices","Groupes","Réduction"],url:"sujets/x-ens/2012/mp-maths-a.html"},
+ {c:"X-ENS",m:"Maths",f:"MP",a:2011,n:4,t:"ENS Maths D : matrices nilpotentes et partitions",ch:["Réduction","Topologie","Algèbre linéaire","Combinatoire"],url:"sujets/x-ens/2011/mp-maths-d.html"},
+const dots=n=>`<span class="dots" aria-hidden="true">${[1,2,3,4].map(i=>`<i${i<=n?' class="on"':''}></i>`).join('')}</span>`;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const count=(k,v)=>SUJETS.filter(s=>s[k]===v).length;
+const opts=(el,label,vals)=>{el.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join('')};
+const uniq=k=>[...new Set(SUJETS.map(s=>s[k]))].sort();
+
+$("#cgrid").innerHTML=CONCOURS.map(c=>`<button class="cc" data-c="${esc(c.id)}"><h3>${esc(c.id)}</h3><p>${esc(c.d)}</p><span class="n">${count("c",c.id)} sujets</span></button>`).join('');
+$("#mgrid").innerHTML=MATIERES.map(m=>`<button class="mc" style="background:${m.c}" data-m="${esc(m.id)}"><div class="f">${m.f}</div><div><h3>${esc(m.id)}</h3><span>${esc(m.d)} · ${count("m",m.id)} sujets</span></div></button>`).join('');
+
+opts($("#fc"),"Tous les concours",CONCOURS.map(c=>c.id));
+opts($("#fm"),"Toutes les matières",MATIERES.map(m=>m.id));
+opts($("#ff"),"Toutes les filières",uniq("f"));
+opts($("#fa"),"Toutes les années",uniq("a").reverse());
+$("#fn").innerHTML=`<option value="">Tous les niveaux</option>`+NIVEAUX.map(l=>`<option value="${l.n}">${l.n} · ${esc(l.t)}</option>`).join('');
+$("#lgrid").innerHTML=NIVEAUX.map(l=>`<div>${dots(l.n)}<h3>${esc(l.t)}</h3><p>${esc(l.d)}</p></div>`).join('');
+
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function render(){
+ const q=norm($("#q").value.trim()),fc=$("#fc").value,fm=$("#fm").value,ff=$("#ff").value,fa=$("#fa").value,fn=$("#fn").value;
+ const r=SUJETS.filter(s=>(!fc||s.c===fc)&&(!fm||s.m===fm)&&(!ff||s.f===ff)&&(!fa||String(s.a)===fa)&&(!fn||String(s.n)===fn)&&(!q||norm([s.t,s.c,s.m,...s.ch].join(" ")).includes(q)));
+ r.sort((x,y)=>(!!y.url-!!x.url)||((+y.a||0)-(+x.a||0)));
+ $("#list").innerHTML=r.length?r.map(s=>`<div class="row"><div><h3>${esc(s.t)}</h3><div class="chips"><span class="chip c">${esc(s.c)}</span><span class="chip">${esc(s.m)}</span><span class="chip">${esc(s.f)}</span><span class="chip">${esc(s.a)}</span>${s.ch.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}${s.url?'':'<span class="chip x">exemple</span>'}</div><div class="lv" style="margin-top:8px">${dots(s.n)} ${esc(NIVEAUX[s.n-1].t)}</div></div>${s.url?`<a class="btn" href="${esc(s.url)}">Voir le corrigé</a>`:`<span class="btn off">Bientôt</span>`}</div>`).join(''):`<div class="empty">Aucun sujet ne correspond. Essayez d'enlever un filtre.</div>`;
+ document.querySelectorAll(".cc").forEach(b=>b.classList.toggle("on",b.dataset.c===fc));
+}
+["#q","#fc","#fm","#ff","#fa","#fn"].forEach(id=>$(id).addEventListener("input",render));
+document.querySelectorAll(".cc").forEach(b=>b.addEventListener("click",()=>{$("#fc").value=$("#fc").value===b.dataset.c?"":b.dataset.c;render();$("#sujets").scrollIntoView({behavior:"smooth"})}));
+document.querySelectorAll(".mc").forEach(b=>b.addEventListener("click",()=>{$("#fm").value=b.dataset.m;render();$("#sujets").scrollIntoView({behavior:"smooth"})}));
+$("#nb").textContent=SUJETS.filter(s=>s.url).length;
+render();
+const math=()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})};
+if(document.readyState==="complete")math();else window.addEventListener("load",math);
+}
+</script>
+</body>
+</html>

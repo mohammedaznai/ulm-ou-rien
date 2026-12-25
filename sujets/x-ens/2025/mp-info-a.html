@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-ENS 2025 Informatique A MP : corrigé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1326);--ink:light-dark(#121629,#eef0fa);--mute:light-dark(#5a6078,#a3a9c4);
+--deep:#1b2366;--deep2:light-dark(#eef0ff,#181f45);--line:light-dark(#e3e5f0,#283058);--acc:#ff5a36;--card:light-dark(#fff,#151b38);--warn:light-dark(#fff4ef,#2a1c22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.w{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:var(--deep);color:#fff;padding-bottom:40px}
+nav{display:flex;align-items:center;gap:16px;padding:16px 0;flex-wrap:wrap}
+.logo{font-family:Sora;font-weight:700;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:7px;background:var(--acc);font-size:15px}
+nav .back{margin-left:auto;opacity:.85}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:24px 0 14px}
+.chip{font-size:13px;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.14)}
+.chip.c{background:var(--acc)}
+h1{font-size:clamp(30px,5vw,46px)}
+.lead{font-size:17px;opacity:.9;margin:14px 0 0;max-width:40em}
+.lvl{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:#fff;color:#1a1d2e;border-radius:10px;padding:10px 14px;font-weight:600}
+.dots{display:inline-flex;gap:4px}.dots i{width:12px;height:12px;border-radius:50%;background:#d9dbe6}.dots i.on{background:var(--acc)}
+main{padding:36px 0 60px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}
+.toc a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:8px;background:var(--deep2);min-height:40px;display:inline-flex;align-items:center}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.a{background:var(--acc);color:#fff;border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.about{background:var(--deep2);border-radius:14px;padding:22px 24px;margin:8px 0 10px}
+.about h2{font-size:20px;margin-bottom:8px}.about p{margin:6px 0}
+.parts{display:grid;gap:8px;margin-top:14px}
+.parts div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+section{margin-top:48px}
+section>h2{font-size:clamp(24px,3.4vw,30px);margin-bottom:6px;scroll-margin-top:70px}
+section>p.intro{color:var(--mute);margin:0 0 16px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:10px 0}
+details[open]{border-color:var(--deep)}
+summary{cursor:pointer;list-style:none;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start}
+summary::-webkit-details-marker{display:none}
+summary .n{font:700 15px Sora;color:#fff;background:var(--deep);border-radius:7px;padding:2px 8px;min-width:44px;text-align:center}
+summary .see{font-size:13px;color:var(--acc);font-weight:600;white-space:nowrap}
+details[open] summary .see::after{content:" ▲"}details:not([open]) summary .see::after{content:" ▼"}
+.defs{border:1px solid var(--line);border-radius:12px;background:var(--deep2);padding:14px 18px 4px;margin:10px 0}.defs pre{margin:10px 0}.sol .rap{background:var(--deep2);margin:12px 0}.rap summary{padding:10px 14px;grid-template-columns:minmax(0,1fr) auto;font-size:14.5px}.rap pre{margin:0 14px 14px}.sol svg{background:#fff;border-radius:6px}.katex svg{background:none!important;border-radius:0}.sol pre,.sol pre code{color:#121629}.sol{padding:2px 20px 18px;border-top:1px dashed var(--line)}
+.ctx{border-left:3px solid var(--deep);padding:2px 0 2px 16px;margin:14px 0}.ctx p,.en p{margin:0 0 10px}.ctx ul,.en ul{margin:0 0 10px;padding-left:20px}.en p:last-child,.en ul:last-child{margin-bottom:0}
+@media(prefers-color-scheme:dark){.ctx{border-color:#5b69c9}}
+.fc{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none}
+.sol p{margin:12px 0}
+.trap{background:var(--warn);border-left:4px solid var(--acc);border-radius:6px;padding:10px 14px;font-size:15px;margin-top:14px}
+.trap b{color:var(--acc)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.src{font-size:14px;color:var(--mute);border-top:1px solid var(--line);margin-top:56px;padding-top:18px}
+footer{background:var(--deep);color:#fff;padding:28px 0;font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <nav><a class="logo" href="../../../index.html"><b>∂</b><span data-nom>Ulm ou rien</span></a><a class="back" href="../../../index.html#sujets">← Tous les sujets</a></nav>
+ <div class="chips"><span class="chip c">X-ENS</span><span class="chip">Informatique A</span><span class="chip">MP-MPI</span><span class="chip">2025</span><span class="chip">4 heures</span><span class="chip">OCaml</span></div>
+ <h1>Arbres de classification d'arbres</h1>
+ <p class="lead">Comment reconnaître une plante en posant le moins de questions possible (nombre de pétales, couleur…) ? On modélise les espèces par des lois de probabilité, on construit l'arbre de décision de hauteur moyenne minimale, on compare avec un choix glouton par l'entropie, puis on accélère la recherche exacte et on étend les observations à des formules logiques.</p>
+ <div class="lvl">Niveau <span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> Exigeant</div>
+</div></header>
+<main><div class="w">
+ <nav class="toc" aria-label="Parties"><a href="#cadre">Énoncé</a><a href="#p1">I</a><a href="#p2">II</a><a href="#p3">III</a><a href="#p4">IV</a><a href="#p5">V</a></nav>
+ <div class="tools"><button class="a" id="openAll">Afficher toutes les corrections</button><button id="closeAll">Énoncé seul (mode entraînement)</button><a class="fc" href="../../../flashcards.html#Informatique%7CProbabilit%C3%A9s%7COCaml%7CArbres%7CGlouton%7CPreuve%20de%20programmes%7CLogique">Flashcards à connaître</a></div>
+ <div class="about"><h2>Ce qu'il faut retenir du sujet</h2><p>Partie I : probabilités et mise à jour bayésienne. Partie II : énumération des arbres de décision. Partie III : glouton par entropie, contre-exemple. Partie IV : récursion ouverte, preuve et élagage. Partie V : formules logiques, clauses, calcul de \(P(\vec d\models\varphi)\) indépendant de \(N\).</p><div class="parts"><div><span>Partie I : description probabiliste des plantes</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div><span>Partie II : arbre optimal</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div><span>Partie III : algorithme glouton</span><span class="dots"><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div><span>Partie IV : optimisation de l'algorithme naïf</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div><span>Partie V : observations complexes et formules logiques</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div></div></div>
+<section id="cadre"><h2>Énoncé : cadre et notations</h2><div class="ctx"><p><strong>Sujet.</strong> On veut construire des arbres de classification pour identifier une plante à partir d'observations morphologiques. Les feuilles de l'arbre sont des diagnostics (un nom d'espèce), les nœuds sont des caractères (la couleur des fleurs, par exemple), et un nœud a autant de fils que le caractère a de valeurs possibles. On cherche un arbre de hauteur moyenne minimale, c'est-à-dire qui demande en moyenne le moins d'observations. Comme une même espèce peut présenter plusieurs valeurs d'un caractère, on raisonne avec des probabilités.</p><p>La partie I donne les outils probabilistes. La partie II énumère tous les arbres. La partie III utilise l'entropie de Shannon pour un algorithme glouton. La partie IV optimise le calcul exact. La partie V étend les observations à des formules logiques et ne dépend que de la partie I. Les parties III et IV sont indépendantes. Durée : 4 heures, sans calculatrice. Langage : OCaml.</p><p><strong>Mesures et distributions.</strong> Une <em>mesure</em> sur un ensemble fini \(X\) est une fonction \(\mu:X\to\mathbb R^+\), de masse \(\sum_{x\in X}\mu(x)\). Une mesure de masse \(1\) est une <em>distribution de probabilité</em>, ou distribution. On note \(\mathcal D(X)\) l'ensemble des distributions sur \(X\). Pour \(x\in X\), la <em>dirac</em> en \(x\), notée \(\delta_x\), donne le poids \(1\) à \(x\) et \(0\) aux autres éléments. Si \(d_1,\dots,d_n\in\mathcal D(X)\) et si \(p_1,\dots,p_n\in[0,1]\) ont pour somme \(1\), alors \(p_1\cdot d_1+\dots+p_n\cdot d_n\) est la distribution \(d\) définie par \(d(x)=p_1d_1(x)+\dots+p_nd_n(x)\). On note \(\mathcal P(X)\) l'ensemble des parties de \(X\).</p><p><strong>Fonctions OCaml autorisées.</strong> Pour les listes :</p><ul><li><code>List.hd</code>, <code>List.tl</code> : premier élément, liste privée du premier élément (exception sur la liste vide) ; <code>List.length l</code> : longueur ;</li><li><code>List.init n f</code> : la liste <code>[f 0; ...; f (n-1)]</code> ;</li><li><code>List.assoc k l</code> : pour une liste de couples, la valeur associée à la première clé égale à <code>k</code>, ou l'exception <code>Not_found</code> ;</li><li><code>List.find f l</code> : le premier élément <code>e</code> tel que <code>f e = true</code>, ou l'exception <code>Not_found</code> ;</li><li><code>List.map f l</code> ; <code>List.filter f l</code> (éléments vérifiant <code>f</code>, dans l'ordre) ; <code>List.concat</code> (concaténation d'une liste de listes) ; <code>List.concat_map f l</code>, égal à <code>List.concat (List.map f l)</code> ;</li><li><code>List.fold_left f a0 [e1; ...; en]</code> : renvoie \(a_n\), où \(a_{k+1}\) vaut <code>f</code> appliquée à \(a_k\) et \(e_{k+1}\).</li></ul><p>Pour les tableaux : <code>Array.length a</code>, <code>Array.init n f</code> (le tableau <code>[|f 0; ...; f (n-1)|]</code>) et <code>Array.of_list l</code>. La fonction <code>log : float -&gt; float</code> calcule le logarithme naturel.</p></div></section>
+<section id="p1"><h2>Partie I : description probabiliste des plantes</h2><div class="ctx"><p><strong>Caractères et espèces.</strong> Soit \(N\in\mathbb N^*\) le nombre de caractères. Un caractère est un entier \(i\in\{0,1,\dots,N-1\}\), et \(V_i\) est l'ensemble fini de ses valeurs possibles. Dans les exemples, \(N=2\) : \(V_0=\{4,5\}\) (nombre de pétales) et \(V_1=\{\text{bleu},\text{blanc}\}\) (couleur des fleurs).</p><p>Une <em>espèce</em> est un \(N\)-uplet \(s=(s_0,\dots,s_{N-1})\) avec \(s_i\in\mathcal D(V_i)\) : \(s_i(v)\) représente la probabilité d'observer la valeur \(v\) du caractère \(i\) chez un individu de l'espèce \(s\). On fixe un ensemble fini \(\mathcal S\) d'espèces. Dans les exemples, \(\mathcal S\) contient trois espèces :</p>\[\begin{aligned}\text{myosotis}&amp;=(\delta_5,\ 0{,}8\cdot\delta_{\text{bleu}}+0{,}2\cdot\delta_{\text{blanc}})\\ \text{lin}&amp;=(\delta_5,\ \delta_{\text{bleu}})\\ \text{gaillet}&amp;=(\delta_4,\ \delta_{\text{blanc}})\end{aligned}\]<p><strong>Espace probabilisé.</strong> On pose \(\Omega=\{(s,v_0,\dots,v_{N-1})\mid s\in\mathcal S,\ v_i\in V_i\text{ pour tout }i\}\) : un élément de \(\Omega\) est un individu, décrit par son espèce et les valeurs de ses caractères. \(\Omega\) est muni de la tribu \(\mathcal P(\Omega)\). Un <em>état</em> est une distribution \(\sigma\in\mathcal D(\mathcal S)\) : il donne la probabilité de chaque espèce. Il définit sur \(\Omega\) l'unique loi de probabilité \(P^\sigma\) telle que, pour tout \((s,v_0,\dots,v_{N-1})\in\Omega\) :</p>\[P^\sigma(\{(s,v_0,\dots,v_{N-1})\})=\sigma(s)\times\prod_{0\le i&lt;N}s_i(v_i).\]<p>On note \(S\) la variable aléatoire qui à \((s,v_0,\dots,v_{N-1})\) associe \(s\), et \(C_i\) celle qui lui associe \(v_i\). Ainsi \(P^\sigma(C_i=v\mid S=s)\) est la probabilité, dans l'état \(\sigma\), que le caractère \(i\) prenne la valeur \(v\) chez un individu de l'espèce \(s\).</p></div><div class="defs"><b>Définitions de l'énoncé, utilisées dans cette partie</b><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+type valeur = int
+
+(* num.(i) : nombre de valeurs possibles du caractère i (ici, l&#x27;exemple) *)
+let num = [|2; 2|]
+
+(* liste de tous les caractères : [0; 1; ...] *)
+let caracteres : caractere list = List.init (Array.length num) (fun i -&gt; i)
+
+(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list
+
+type espece = { name : string; mesures : valeur mesure array }
+
+type etat = espece mesure</code></pre></div><details><summary><span class="n">Q1</span><div class="en"><p>On considère l'état \(\sigma_0=\{\text{gaillet}:50\,\%,\ \text{myosotis}:30\,\%,\ \text{lin}:20\,\%\}\). Quelle est la probabilité \(P^{\sigma_0}(C_1=\text{blanc})\) d'observer des fleurs blanches ? Pour chaque espèce \(s\), que vaut \(P^{\sigma_0}(S=s\mid C_1=\text{blanc})\) ? Aucune justification n'est demandée.</p></div><span class="see">Correction</span></summary><div class="sol"><p>\(P^{\sigma_0}(C_1=\text{blanc})=0{,}5\times1+0{,}3\times0{,}2+0{,}2\times0=0{,}56\).</p><p>\(P(S=\text{gaillet}\mid C_1=\text{blanc})=0{,}5/0{,}56=25/28\approx0{,}89\) ; \(P(S=\text{myosotis}\mid C_1=\text{blanc})=0{,}06/0{,}56=3/28\approx0{,}11\) ; \(P(S=\text{lin}\mid C_1=\text{blanc})=0\).</p></div></details><details><summary><span class="n">Q2</span><div class="en"><p>Soient un état \(\sigma\in\mathcal D(\mathcal S)\), une espèce \(s\in\mathcal S\), un caractère \(i\) et une valeur \(v\in V_i\). Exprimer simplement, en justifiant, \(P^\sigma(S=s)\), \(P^\sigma(C_i=v)\), ainsi que \(P^\sigma(C_i=v\mid S=s)\) lorsqu'elle est définie.</p></div><span class="see">Correction</span></summary><div class="sol"><p><strong>Calcul clé.</strong> Pour \(s\) fixé et des parties \(A_j\subset V_j\) :</p>\[P^\sigma(S=s,\ C_j\in A_j\ \forall j)=\sum_{v_0\in A_0}\cdots\sum_{v_{N-1}\in A_{N-1}}\sigma(s)\prod_j s_j(v_j)=\sigma(s)\prod_j s_j(A_j)\]<p>(on développe le produit de sommes), où \(s_j(A)=\sum_{v\in A}s_j(v)\), et \(s_j(V_j)=1\).</p><ul><li>Avec tous les \(A_j=V_j\) : \(P^\sigma(S=s)=\sigma(s)\).</li><li>Avec \(A_i=\{v\}\), les autres pleins, et en sommant sur \(s\) (formule des probabilités totales) : \(P^\sigma(C_i=v)=\sum_{s\in\mathcal S}\sigma(s)\,s_i(v)\).</li><li>Si \(\sigma(s)>0\) : \(P^\sigma(C_i=v\mid S=s)=\dfrac{\sigma(s)s_i(v)}{\sigma(s)}=s_i(v)\).</li></ul></div></details><details><summary><span class="n">Q3</span><div class="en"><p>Avec les mêmes notations, exprimer \(P^\sigma(S=s\mid C_i=v)\). À quelle condition cette probabilité est-elle définie ?</p></div><span class="see">Correction</span></summary><div class="sol"><p>Par définition (formule de Bayes) et Q2 :</p>\[P^\sigma(S=s\mid C_i=v)=\frac{P^\sigma(S=s,C_i=v)}{P^\sigma(C_i=v)}=\frac{\sigma(s)\,s_i(v)}{\sum_{s'}\sigma(s')\,s'_i(v)}.\]<p>Elle est bien définie si et seulement si \(P^\sigma(C_i=v)>0\), c'est-à-dire si au moins une espèce \(s'\) avec \(\sigma(s')>0\) a \(s'_i(v)>0\).</p></div></details><div class="ctx"><p><strong>État mis à jour.</strong> Pour un état \(\sigma\), un caractère \(i\) et une valeur \(v\in V_i\), on note \(\sigma[i:=v]\) la distribution qui à chaque espèce \(s\) associe \(P^\sigma(S=s\mid C_i=v)\).</p></div><details><summary><span class="n">Q4</span><div class="en"><p>Soient un état \(\sigma\), deux caractères \(i\ne j\) et des valeurs \(v\in V_i\), \(v'\in V_j\). Montrer que</p>\[P^\sigma(S=s\mid C_i=v,\ C_j=v')=P^{\sigma[i:=v]}(S=s\mid C_j=v')\]<p>lorsque ces probabilités sont bien définies.</p></div><span class="see">Correction</span></summary><div class="sol"><p>Notons \(\sigma'=\sigma[i:=v]\), donc \(\sigma'(s)=\sigma(s)s_i(v)/P^\sigma(C_i=v)\). Par le calcul clé de Q2 (avec \(i\neq j\)), \(P^\sigma(S=s,C_i=v,C_j=v')=\sigma(s)s_i(v)s_j(v')\). Alors :</p>\[P^{\sigma'}(S=s\mid C_j=v')=\frac{\sigma'(s)s_j(v')}{\sum_{s'}\sigma'(s')s'_j(v')}=\frac{\sigma(s)s_i(v)s_j(v')}{\sum_{s'}\sigma(s')s'_i(v)s'_j(v')}\]<p>(le facteur \(1/P^\sigma(C_i=v)\) se simplifie). Le numérateur est \(P^\sigma(S=s,C_i=v,C_j=v')\) et le dénominateur \(P^\sigma(C_i=v,C_j=v')\) (somme sur \(s'\)). C'est donc \(P^\sigma(S=s\mid C_i=v,C_j=v')\).</p></div></details><div class="ctx"><p>Ainsi, si \(\sigma'=\sigma[i:=v]\) et \(\sigma''=\sigma'[j:=v']\), on a \(P^\sigma(S=s\mid C_i=v,C_j=v')=\sigma''(s)\). On admet que cela se généralise à un nombre quelconque d'observations : on reconnaît une plante en mettant à jour l'état à chaque observation, jusqu'à atteindre un état \(\delta_s\) ou ne plus pouvoir faire de nouvelle observation.</p><p><strong>Représentation en OCaml.</strong> On suppose que chaque \(V_i\) est de la forme \(\{0,1,\dots,k_i-1\}\). Le tableau <code>num</code> donne le nombre de valeurs de chaque caractère, et <code>caracteres</code> est la liste <code>[0; 1; ...; N-1]</code> :</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+type valeur = int
+val num : int array      (* num.(i) = k_i, c&#x27;est-à-dire V_i = {0, 1, ..., num.(i)-1} *)
+let caracteres : caractere list = List.init (Array.length num) (fun i -&gt; i)</code></pre><p>Pour l'exemple :</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let num = [|2; 2|]
+let nb_petales : caractere = 0
+let quatre, cinq = 0, 1
+let couleur_petales : caractere = 1
+let bleu, blanc = 0, 1</code></pre><p>Une mesure \(\mu\) sur \(X\) est représentée par la liste, sans doublon et dans un ordre quelconque, des couples \((x,\mu(x))\) tels que \(\mu(x)>0\) : <strong>les éléments de poids nul ne figurent pas dans la liste</strong>.</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type &#x27;x mesure = (&#x27;x * float) list
+let dirac v = [(v, 1.)]
+
+type espece = { name : string; mesures : valeur mesure array }
+type etat = espece mesure
+
+let myosotis : espece =
+  { name = &quot;myosotis&quot;;
+    mesures = [| dirac cinq; [(bleu, 0.8); (blanc, 0.2)] |] }
+let lin : espece =
+  { name = &quot;lin&quot;; mesures = [| dirac cinq; dirac bleu |] }
+let gaillet : espece =
+  { name = &quot;gaillet&quot;; mesures = [| dirac quatre; dirac blanc |] }
+let sigma0 : etat = [(gaillet, 0.5); (myosotis, 0.3); (lin, 0.2)]</code></pre></div><details><summary><span class="n">Q5</span><div class="en"><p>Écrire les fonctions suivantes :</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>val proba_de       : &#x27;x -&gt; &#x27;x mesure -&gt; float
+val somme_ponderee : &#x27;x mesure -&gt; (&#x27;x -&gt; float) -&gt; float
+val repondere      : &#x27;x mesure -&gt; (&#x27;x -&gt; float) -&gt; &#x27;x mesure</code></pre><p>La première renvoie le poids d'un élément pour une mesure donnée. La deuxième renvoie \(\sum_{x\in X}\mu(x)f(x)\) pour une mesure \(\mu\) et une fonction \(f:X\to\mathbb R\). La troisième repondère une mesure par une fonction \(f\) : le poids de \(x\) passe de \(\mu(x)\) à \(\mu(x)f(x)\).</p></div><span class="see">Correction</span></summary><div class="sol"><details class="rap"><summary><span><b>Définitions utilisées ici</b> : <code>mesure</code> (énoncé)</span><span class="see">Voir le code</span></summary><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list</code></pre></details><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let proba_de (x : &#x27;x) (mu : &#x27;x mesure) : float =
+  try List.assoc x mu with Not_found -&gt; 0.
+
+let somme_ponderee (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : float =
+  List.fold_left (fun acc (x, p) -&gt; acc +. p *. f x) 0. mu
+
+let repondere (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : &#x27;x mesure =
+  List.filter (fun (_, p) -&gt; p &gt; 0.) (List.map (fun (x, p) -&gt; (x, p *. f x)) mu)</code></pre><p>Un élément absent de la liste a un poids nul. Dans <code>repondere</code>, on retire les poids devenus nuls pour respecter la représentation.</p></div></details><details><summary><span class="n">Q6</span><div class="en"><p>Écrire deux fonctions :</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>val proba_espece : espece -&gt; caractere -&gt; valeur -&gt; float
+val proba_etat   : etat -&gt; caractere -&gt; valeur -&gt; float</code></pre><p><code>proba_espece s i v</code> renvoie \(P^{\delta_s}(C_i=v)\) et <code>proba_etat sigma i v</code> renvoie \(P^\sigma(C_i=v)\).</p></div><span class="see">Correction</span></summary><div class="sol"><details class="rap"><summary><span><b>Définitions utilisées ici</b> : <code>caractere</code>, <code>valeur</code>, <code>mesure</code>, <code>espece</code>, <code>etat</code> (énoncé) ; <code>proba_de</code>, <code>somme_ponderee</code> (question 5)</span><span class="see">Voir le code</span></summary><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+
+type valeur = int
+
+(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list
+
+type espece = { name : string; mesures : valeur mesure array }
+
+type etat = espece mesure
+
+let proba_de (x : &#x27;x) (mu : &#x27;x mesure) : float =
+  try List.assoc x mu with Not_found -&gt; 0.
+
+let somme_ponderee (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : float =
+  List.fold_left (fun acc (x, p) -&gt; acc +. p *. f x) 0. mu</code></pre></details><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let proba_espece (s : espece) (i : caractere) (v : valeur) : float =
+  proba_de v s.mesures.(i)
+
+let proba_etat (sigma : etat) (i : caractere) (v : valeur) : float =
+  somme_ponderee sigma (fun s -&gt; proba_espece s i v)</code></pre><p>C'est \(s_i(v)\), puis \(\sum_s\sigma(s)s_i(v)\) par Q2.</p></div></details><details><summary><span class="n">Q7</span><div class="en"><p>Écrire une fonction <code>reponse : etat -&gt; caractere -&gt; valeur -&gt; etat</code> qui, pour un état \(\sigma\), un caractère \(i\) et une valeur \(v\in V_i\), renvoie l'état \(\sigma[i:=v]\) s'il est bien défini, et lève une exception sinon.</p></div><span class="see">Correction</span></summary><div class="sol"><details class="rap"><summary><span><b>Définitions utilisées ici</b> : <code>caractere</code>, <code>valeur</code>, <code>mesure</code>, <code>espece</code>, <code>etat</code> (énoncé) ; <code>proba_de</code>, <code>somme_ponderee</code>, <code>repondere</code> (question 5) ; <code>proba_espece</code>, <code>proba_etat</code> (question 6)</span><span class="see">Voir le code</span></summary><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+
+type valeur = int
+
+(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list
+
+type espece = { name : string; mesures : valeur mesure array }
+
+type etat = espece mesure
+
+let proba_de (x : &#x27;x) (mu : &#x27;x mesure) : float =
+  try List.assoc x mu with Not_found -&gt; 0.
+
+let somme_ponderee (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : float =
+  List.fold_left (fun acc (x, p) -&gt; acc +. p *. f x) 0. mu
+
+let repondere (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : &#x27;x mesure =
+  List.filter (fun (_, p) -&gt; p &gt; 0.) (List.map (fun (x, p) -&gt; (x, p *. f x)) mu)
+
+let proba_espece (s : espece) (i : caractere) (v : valeur) : float =
+  proba_de v s.mesures.(i)
+
+let proba_etat (sigma : etat) (i : caractere) (v : valeur) : float =
+  somme_ponderee sigma (fun s -&gt; proba_espece s i v)</code></pre></details><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let reponse (sigma : etat) (i : caractere) (v : valeur) : etat =
+  let p = proba_etat sigma i v in
+  if p = 0. then failwith &quot;observation impossible&quot;
+  else repondere sigma (fun s -&gt; proba_espece s i v /. p)</code></pre><p>Le nouveau poids de \(s\) est \(\sigma(s)s_i(v)/P^\sigma(C_i=v)\) (Q3) ; les espèces incompatibles disparaissent.</p></div></details></section>
+<section id="p2"><h2>Partie II : arbre optimal</h2><div class="ctx"><p>On code les arbres avec les types suivants :</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type noeud = { caractere : caractere; enfants : (float * arbre) array }
+and arbre =
+  | Noeud of noeud     (* on pose une question sur un caractère *)
+  | Feuille of etat    (* on a atteint une feuille, on donne l&#x27;état *)
+  | Impossible         (* aucune espèce ne correspond aux réponses données *)</code></pre><p><strong>Arbre de décision.</strong> Une valeur <code>t</code> de type <code>arbre</code> est un <em>arbre de décision</em> pour un ensemble de caractères \(C\) et un état \(\sigma\) lorsque :</p><ul><li><code>t</code> n'est pas <code>Impossible</code> ;</li><li>si <code>t</code> est de la forme <code>Feuille sigma&#x27;</code>, alors \(\sigma'=\sigma\) et l'une au moins des deux conditions suivantes est vérifiée : \(\sigma\) est une dirac (une seule espèce possible), ou \(C=\varnothing\) (plus aucun caractère disponible) ;</li><li>si <code>t</code> est de la forme <code>Noeud {caractere = i; enfants = e}</code>, alors \(i\in C\), <code>e</code> a <code>num.(i)</code> cases et, pour chaque valeur \(v\) de \(V_i\), <code>e.(v)</code> est un couple \((P^\sigma(C_i=v),t')\) où : \(t'\) est <code>Impossible</code> si \(P^\sigma(C_i=v)=0\), et \(t'\) est un arbre de décision pour \(C\setminus\{i\}\) et l'état \(\sigma[i:=v]\) sinon.</li></ul><p><strong>Exemple.</strong> Voici un arbre de décision pour les caractères \(\{0,1\}\) et l'état \(\sigma_0\) de la question 1. Les valeurs de \(p\) et \(q\) ne sont pas précisées. Chaque arc porte la valeur du caractère et, entre parenthèses, la probabilité de l'observer. Le symbole \(\bot\) représente un cas impossible, et δ(lin) désigne \(\delta_{\text{lin}}\).</p><div class="fig" style="text-align:center;margin:12px 0;overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" width="735" height="200" viewBox="0 0 735 200" style="max-width:100%;height:auto;background:#fff" font-family="Inter,system-ui,sans-serif" xmlns:c2pa="http://c2pa.org/manifest"><g transform="translate(0,0)"><line x1="202.5" y1="100.0" x2="120.0" y2="180.0" stroke="#334" stroke-width="1.4"/><line x1="202.5" y1="100.0" x2="285.0" y2="180.0" stroke="#334" stroke-width="1.4"/><line x1="532.5" y1="100.0" x2="450.0" y2="180.0" stroke="#334" stroke-width="1.4"/><line x1="532.5" y1="100.0" x2="615.0" y2="180.0" stroke="#334" stroke-width="1.4"/><line x1="367.5" y1="20.0" x2="202.5" y2="100.0" stroke="#334" stroke-width="1.4"/><line x1="367.5" y1="20.0" x2="532.5" y2="100.0" stroke="#334" stroke-width="1.4"/><rect x="113.3" y="171.0" width="13.4" height="18" fill="#fff"/><text x="120.0" y="185.0" font-size="14" text-anchor="middle" fill="#121629" >⊥</text><rect x="178.4" y="171.0" width="213.2" height="18" fill="#fff"/><text x="285.0" y="185.0" font-size="14" text-anchor="middle" fill="#121629" >p·δ(lin) + (1−p)·δ(myosotis)</text><rect x="135.4" y="133.0" width="51.6" height="15" fill="#fff"/><text x="161.2" y="144.0" font-size="11" text-anchor="middle" fill="#121629" >4 (0 %)</text><rect x="211.2" y="133.0" width="65.2" height="15" fill="#fff"/><text x="243.8" y="144.0" font-size="11" text-anchor="middle" fill="#121629" >5 (100 %)</text><rect x="195.8" y="91.0" width="13.4" height="18" fill="#fff"/><text x="202.5" y="105.0" font-size="14" text-anchor="middle" fill="#121629" >0</text><rect x="410.0" y="171.0" width="80.0" height="18" fill="#fff"/><text x="450.0" y="185.0" font-size="14" text-anchor="middle" fill="#121629" >δ(gaillet)</text><rect x="571.3" y="171.0" width="87.4" height="18" fill="#fff"/><text x="615.0" y="185.0" font-size="14" text-anchor="middle" fill="#121629" >δ(myosotis)</text><rect x="472.2" y="133.0" width="38.0" height="15" fill="#fff"/><text x="491.2" y="144.0" font-size="11" text-anchor="middle" fill="#121629" >4 (q)</text><rect x="548.0" y="133.0" width="51.6" height="15" fill="#fff"/><text x="573.8" y="144.0" font-size="11" text-anchor="middle" fill="#121629" >5 (1−q)</text><rect x="525.8" y="91.0" width="13.4" height="18" fill="#fff"/><text x="532.5" y="105.0" font-size="14" text-anchor="middle" fill="#121629" >0</text><rect x="245.6" y="53.0" width="78.8" height="15" fill="#fff"/><text x="285.0" y="64.0" font-size="11" text-anchor="middle" fill="#121629" >bleu (44 %)</text><rect x="407.2" y="53.0" width="85.6" height="15" fill="#fff"/><text x="450.0" y="64.0" font-size="11" text-anchor="middle" fill="#121629" >blanc (56 %)</text><rect x="360.8" y="11.0" width="13.4" height="18" fill="#fff"/><text x="367.5" y="25.0" font-size="14" text-anchor="middle" fill="#121629" >1</text></g>&lt;metadata>&lt;c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjNGI2NmM0My00N2M1LTQ0YmMtYjcxOS1jNjE3Nzc2NGIyZmMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNo8C/5hugHGuUYXvZ6CNkEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2Njg5NDBhMS1mYTVkLTQwYjUtYjQ1YS0wZDI0NzBhZGUyNGRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNofItPBcWy1hH7MjMOPJZ2tgAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggexnuzsteG/6D1MZ0k89puDCt4Zzp7unjLLIeONbNNxqkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaNxRIZCQfaQ2fUk/mLGLXSsAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFfa5RRIwGHsOhiCVyMqld0x92xZWeOvEwR5i0kuWMOhZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQsIZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmM0YjY2YzQzLTQ3YzUtNDRiYy1iNzE5LWM2MTc3NzY0YjJmYy9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmY4NTA4ZWQ5LWYzY2ItNDA5Yi1hMzhiLTk3Y2IxNTk1Y2ZlOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB7Ge7Oy14b/oPUxnSTz2m4MK3hnOnu6eMssh441s03GqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg+ZMm2quuoYiMqHVUoq8xsxykNLoB0S7vdzQe6FnWWRuiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggc834EMwR8MQA/naOFGtZPPuhbuc5Jbh7xBlhpYfPK990Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQI0S6cpnOtS8LF5giEdHfUtl/yodyhiSnbKliunZNdJwWzmOA1AqRUz6f94EGvW8Ua8G2vg6u3oO7LIrRh270Gk=&lt;/c2pa:manifest>&lt;/metadata></svg></div><p><strong>Hauteur moyenne.</strong> La hauteur moyenne \(h(t)\) d'un arbre \(t\) est définie ainsi : si \(t\) est une feuille ou <code>Impossible</code>, \(h(t)=0\) ; si <code>t = Noeud {caractere = i; enfants = e}</code> et si l'on note \((p_v,t_v)\) le couple <code>e.(v)</code>, alors</p>\[h(t)=1+\sum_{v\in V_i}p_v\,h(t_v).\]<p>C'est le nombre moyen de questions posées avant d'atteindre une feuille. Dans l'exemple, elle vaut \(2\).</p></div><div class="defs"><b>Définitions de l'énoncé, utilisées dans cette partie</b><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type noeud = { caractere : caractere; enfants : (float * arbre) array }
+and arbre =
+  | Noeud of noeud      (* question posée sur un caractère *)
+  | Feuille of etat     (* fin : l&#x27;état obtenu *)
+  | Impossible          (* réponse de probabilité nulle *)</code></pre></div><details><summary><span class="n">Q8</span><div class="en"><p>Énumérer tous les arbres de décision possibles pour les caractères \(\{0,1\}\) et l'état \(\sigma_0\), et donner leur hauteur moyenne. Pour l'arbre déjà dessiné, on peut se contenter de préciser \(p\) et \(q\). Quel est l'arbre de hauteur moyenne minimale ?</p></div><span class="see">Correction</span></summary><div class="sol"><p>\(\sigma_0\) n'est pas une dirac et il reste des caractères : la racine est un nœud. Rappel : une feuille est permise dès que l'état est une dirac <em>ou</em> qu'il n'y a plus de caractère ; un nœud est permis dès qu'il reste un caractère.</p><p><strong>Racine 1 (couleur)</strong>, l'arbre dessiné. Bleu (44 %) : état \(\{\text{myosotis}:6/11,\ \text{lin}:5/11\}\), pas une dirac et \(C=\{0\}\), donc nœud 0 forcé : 5 pétales (100 %) donne une feuille, 4 pétales (0 %) Impossible. Blanc (56 %) : état \(\{\text{gaillet}:25/28,\ \text{myosotis}:3/28\}\), nœud 0 forcé : 4 (\(q=25/28\)) donne \(\delta_{\text{gaillet}}\), 5 (\(3/28\)) donne \(\delta_{\text{myosotis}}\). Donc \(p=5/11\), \(q=25/28\), et \(h=1+0{,}44\times1+0{,}56\times1=2\).</p><p><strong>Racine 0 (pétales).</strong> 4 pétales (50 %) : état \(\delta_{\text{gaillet}}\), avec \(C=\{1\}\) : deux choix, une feuille (\(h=0\)) ou un nœud 1 (bleu 0 % Impossible, blanc 100 % feuille ; \(h=1\)). 5 pétales (50 %) : état \(\{\text{myosotis}:0{,}6,\ \text{lin}:0{,}4\}\), nœud 1 forcé : bleu (88 %) feuille \(\{\text{myosotis}:6/11,\ \text{lin}:5/11\}\), blanc (12 %) feuille \(\delta_{\text{myosotis}}\) ; \(h=1\).</p><ul><li>Avec la feuille sous « 4 » : \(h=1+0{,}5\times0+0{,}5\times1=1{,}5\).</li><li>Avec le nœud sous « 4 » : \(h=1+0{,}5+0{,}5=2\).</li></ul><p>Il y a donc trois arbres de décision. L'optimal : racine « nombre de pétales », feuille gaillet si 4, question sur la couleur si 5 ; hauteur moyenne 1,5.</p></div></details><div class="ctx"><p>Un arbre \(t\) est dit <em>optimal</em> pour \(C\) et \(\sigma\) si c'est un arbre de décision pour \(C\) et \(\sigma\) dont la hauteur moyenne est minimale parmi tous les arbres de décision pour \(C\) et \(\sigma\). On calcule d'abord un arbre optimal de façon naïve.</p></div><details><summary><span class="n">Q9</span><div class="en"><p>Écrire une fonction <code>choix_possibles : &#x27;x list array -&gt; &#x27;x array list</code> qui renvoie la liste des tableaux obtenus en choisissant un élément dans chaque liste du tableau d'entrée. Par exemple :</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>choix_possibles [| [1; 2]; [3; 4; 5] |] =
+  [ [|1; 3|]; [|1; 4|]; [|1; 5|]; [|2; 3|]; [|2; 4|]; [|2; 5|] ]</code></pre></div><span class="see">Correction</span></summary><div class="sol"><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let choix_possibles (t : &#x27;x list array) : &#x27;x array list =
+  let rec aux (ls : &#x27;x list list) : &#x27;x list list =
+    match ls with
+    | [] -&gt; [ [] ]
+    | l :: reste -&gt;
+        let suites = aux reste in
+        List.concat_map (fun x -&gt; List.map (fun s -&gt; x :: s) suites) l
+  in
+  List.map Array.of_list (aux (Array.to_list t))</code></pre><p>Pour la première liste, on choisit chaque \(x\) dans l'ordre, et on le place devant chaque choix possible pour les listes suivantes : c'est l'ordre de l'exemple.</p></div></details><details><summary><span class="n">Q10</span><div class="en"><p>Écrire une fonction <code>enumere : etat -&gt; arbre list</code> qui, pour un état initial \(\sigma_0\), renvoie la liste de tous les arbres de décision possibles pour \(\sigma_0\) et l'ensemble de tous les caractères, représenté par la variable globale <code>caracteres</code>.</p></div><span class="see">Correction</span></summary><div class="sol"><details class="rap"><summary><span><b>Définitions utilisées ici</b> : <code>caractere</code>, <code>valeur</code>, <code>num</code>, <code>caracteres</code>, <code>mesure</code>, <code>espece</code>, <code>etat</code>, <code>noeud</code> (énoncé) ; <code>proba_de</code>, <code>somme_ponderee</code>, <code>repondere</code> (question 5) ; <code>proba_espece</code>, <code>proba_etat</code> (question 6) ; <code>reponse</code> (question 7) ; <code>choix_possibles</code> (question 9)</span><span class="see">Voir le code</span></summary><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+
+type valeur = int
+
+(* num.(i) : nombre de valeurs possibles du caractère i (ici, l&#x27;exemple) *)
+let num = [|2; 2|]
+
+(* liste de tous les caractères : [0; 1; ...] *)
+let caracteres : caractere list = List.init (Array.length num) (fun i -&gt; i)
+
+(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list
+
+type espece = { name : string; mesures : valeur mesure array }
+
+type etat = espece mesure
+
+let proba_de (x : &#x27;x) (mu : &#x27;x mesure) : float =
+  try List.assoc x mu with Not_found -&gt; 0.
+
+let somme_ponderee (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : float =
+  List.fold_left (fun acc (x, p) -&gt; acc +. p *. f x) 0. mu
+
+let repondere (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : &#x27;x mesure =
+  List.filter (fun (_, p) -&gt; p &gt; 0.) (List.map (fun (x, p) -&gt; (x, p *. f x)) mu)
+
+let proba_espece (s : espece) (i : caractere) (v : valeur) : float =
+  proba_de v s.mesures.(i)
+
+let proba_etat (sigma : etat) (i : caractere) (v : valeur) : float =
+  somme_ponderee sigma (fun s -&gt; proba_espece s i v)
+
+let reponse (sigma : etat) (i : caractere) (v : valeur) : etat =
+  let p = proba_etat sigma i v in
+  if p = 0. then failwith &quot;observation impossible&quot;
+  else repondere sigma (fun s -&gt; proba_espece s i v /. p)
+
+type noeud = { caractere : caractere; enfants : (float * arbre) array }
+and arbre =
+  | Noeud of noeud      (* question posée sur un caractère *)
+  | Feuille of etat     (* fin : l&#x27;état obtenu *)
+  | Impossible          (* réponse de probabilité nulle *)
+
+let choix_possibles (t : &#x27;x list array) : &#x27;x array list =
+  let rec aux (ls : &#x27;x list list) : &#x27;x list list =
+    match ls with
+    | [] -&gt; [ [] ]
+    | l :: reste -&gt;
+        let suites = aux reste in
+        List.concat_map (fun x -&gt; List.map (fun s -&gt; x :: s) suites) l
+  in
+  List.map Array.of_list (aux (Array.to_list t))</code></pre></details><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let est_dirac (sigma : etat) : bool = List.length sigma = 1
+
+let rec arbres (sigma : etat) (cs : caractere list) : arbre list =
+  let feuilles = if est_dirac sigma || cs = [] then [ Feuille sigma ] else [] in
+  let noeuds =
+    List.concat_map
+      (fun i -&gt;
+        let restants = List.filter (fun c -&gt; c &lt;&gt; i) cs in
+        let choix =
+          Array.init num.(i) (fun v -&gt;
+              let p = proba_etat sigma i v in
+              if p = 0. then [ (p, Impossible) ]
+              else List.map (fun t -&gt; (p, t)) (arbres (reponse sigma i v) restants))
+        in
+        List.map (fun e -&gt; Noeud { caractere = i; enfants = e }) (choix_possibles choix))
+      cs
+  in
+  feuilles @ noeuds
+
+let enumere (sigma0 : etat) : arbre list = arbres sigma0 caracteres</code></pre><p>Une mesure sans poids nul et de masse 1 est une dirac si et seulement si sa liste a un seul élément. Pour un nœud de racine \(i\), chaque enfant est choisi indépendamment parmi les arbres possibles pour sa valeur : c'est exactement le produit cartésien de Q9. La récursion termine car <code>cs</code> perd un élément à chaque appel.</p></div></details><details><summary><span class="n">Q11</span><div class="en"><p>Écrire une fonction <code>argmin : &#x27;x list -&gt; (&#x27;x -&gt; float) -&gt; &#x27;x</code> telle que <code>argmin l f</code> renvoie un élément de la liste non vide <code>l</code> qui minimise <code>f</code>. En déduire une fonction <code>arbre_optimal : etat -&gt; arbre</code> qui renvoie un arbre de décision optimal pour un état initial et l'ensemble de tous les caractères.</p></div><span class="see">Correction</span></summary><div class="sol"><details class="rap"><summary><span><b>Définitions utilisées ici</b> : <code>caractere</code>, <code>valeur</code>, <code>num</code>, <code>caracteres</code>, <code>mesure</code>, <code>espece</code>, <code>etat</code>, <code>noeud</code> (énoncé) ; <code>proba_de</code>, <code>somme_ponderee</code>, <code>repondere</code> (question 5) ; <code>proba_espece</code>, <code>proba_etat</code> (question 6) ; <code>reponse</code> (question 7) ; <code>choix_possibles</code> (question 9) ; <code>est_dirac</code>, <code>arbres</code>, <code>enumere</code> (question 10)</span><span class="see">Voir le code</span></summary><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+
+type valeur = int
+
+(* num.(i) : nombre de valeurs possibles du caractère i (ici, l&#x27;exemple) *)
+let num = [|2; 2|]
+
+(* liste de tous les caractères : [0; 1; ...] *)
+let caracteres : caractere list = List.init (Array.length num) (fun i -&gt; i)
+
+(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list
+
+type espece = { name : string; mesures : valeur mesure array }
+
+type etat = espece mesure
+
+let proba_de (x : &#x27;x) (mu : &#x27;x mesure) : float =
+  try List.assoc x mu with Not_found -&gt; 0.
+
+let somme_ponderee (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : float =
+  List.fold_left (fun acc (x, p) -&gt; acc +. p *. f x) 0. mu
+
+let repondere (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : &#x27;x mesure =
+  List.filter (fun (_, p) -&gt; p &gt; 0.) (List.map (fun (x, p) -&gt; (x, p *. f x)) mu)
+
+let proba_espece (s : espece) (i : caractere) (v : valeur) : float =
+  proba_de v s.mesures.(i)
+
+let proba_etat (sigma : etat) (i : caractere) (v : valeur) : float =
+  somme_ponderee sigma (fun s -&gt; proba_espece s i v)
+
+let reponse (sigma : etat) (i : caractere) (v : valeur) : etat =
+  let p = proba_etat sigma i v in
+  if p = 0. then failwith &quot;observation impossible&quot;
+  else repondere sigma (fun s -&gt; proba_espece s i v /. p)
+
+type noeud = { caractere : caractere; enfants : (float * arbre) array }
+and arbre =
+  | Noeud of noeud      (* question posée sur un caractère *)
+  | Feuille of etat     (* fin : l&#x27;état obtenu *)
+  | Impossible          (* réponse de probabilité nulle *)
+
+let choix_possibles (t : &#x27;x list array) : &#x27;x array list =
+  let rec aux (ls : &#x27;x list list) : &#x27;x list list =
+    match ls with
+    | [] -&gt; [ [] ]
+    | l :: reste -&gt;
+        let suites = aux reste in
+        List.concat_map (fun x -&gt; List.map (fun s -&gt; x :: s) suites) l
+  in
+  List.map Array.of_list (aux (Array.to_list t))
+
+let est_dirac (sigma : etat) : bool = List.length sigma = 1
+
+let rec arbres (sigma : etat) (cs : caractere list) : arbre list =
+  let feuilles = if est_dirac sigma || cs = [] then [ Feuille sigma ] else [] in
+  let noeuds =
+    List.concat_map
+      (fun i -&gt;
+        let restants = List.filter (fun c -&gt; c &lt;&gt; i) cs in
+        let choix =
+          Array.init num.(i) (fun v -&gt;
+              let p = proba_etat sigma i v in
+              if p = 0. then [ (p, Impossible) ]
+              else List.map (fun t -&gt; (p, t)) (arbres (reponse sigma i v) restants))
+        in
+        List.map (fun e -&gt; Noeud { caractere = i; enfants = e }) (choix_possibles choix))
+      cs
+  in
+  feuilles @ noeuds
+
+let enumere (sigma0 : etat) : arbre list = arbres sigma0 caracteres</code></pre></details><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let argmin (l : &#x27;x list) (f : &#x27;x -&gt; float) : &#x27;x =
+  match l with
+  | [] -&gt; failwith &quot;liste vide&quot;
+  | x :: reste -&gt;
+      fst (List.fold_left
+             (fun (best, fb) y -&gt; let fy = f y in if fy &lt; fb then (y, fy) else (best, fb))
+             (x, f x) reste)
+
+let rec hauteur (t : arbre) : float =
+  match t with
+  | Feuille _ | Impossible -&gt; 0.
+  | Noeud n -&gt;
+      Array.fold_left (fun acc (p, sous) -&gt; acc +. p *. hauteur sous) 1. n.enfants
+
+let arbre_optimal (sigma0 : etat) : arbre = argmin (enumere sigma0) hauteur</code></pre></div></details></section>
+<section id="p3"><h2>Partie III : algorithme glouton</h2><div class="ctx"><p>Pour éviter d'énumérer tous les arbres, on cherche un algorithme glouton : le caractère à tester est choisi localement, en fonction de l'état courant. On prend celui qui minimise l'entropie moyenne, définie plus bas.</p><p><strong>Entropie.</strong> L'entropie d'une distribution \(\mu\in\mathcal D(X)\) est</p>\[H(\mu)=-\sum_{x\in X,\ \mu(x)\ne0}\mu(x)\ln(\mu(x)).\]</div><details><summary><span class="n">Q12</span><div class="en"><p>Soit \(X\) un ensemble de cardinal \(k\in\mathbb N^*\). Donner, en justifiant, les valeurs minimale et maximale de \(H\) sur \(\mathcal D(X)\) en fonction de \(k\), ainsi que des distributions qui les atteignent.</p></div><span class="see">Correction</span></summary><div class="sol"><p><strong>Minimum.</strong> Pour \(\mu(x)\in\,]0,1]\), \(-\mu(x)\ln\mu(x)\ge0\), avec égalité si et seulement si \(\mu(x)=1\). Donc \(H(\mu)\ge0\), avec égalité si et seulement si tous les poids non nuls valent 1, c'est-à-dire si \(\mu\) est une dirac. Minimum : 0, atteint par les \(k\) diracs.</p><p><strong>Maximum.</strong> Soit \(A\) le support de \(\mu\). \(H(\mu)=\sum_{x\in A}\mu(x)\ln\frac1{\mu(x)}\le\ln\Big(\sum_{x\in A}\mu(x)\frac1{\mu(x)}\Big)=\ln|A|\le\ln k\) par l'inégalité de Jensen (\(\ln\) concave, poids \(\mu(x)\) de somme 1). Égalité dans Jensen si et seulement si \(1/\mu(x)\) est constant sur \(A\) (stricte concavité), et \(|A|=k\) : \(\mu\) est la loi uniforme. Maximum : \(\ln k\), atteint seulement par la loi uniforme.</p></div></details><div class="ctx"><p><strong>Entropie moyenne.</strong> Pour un caractère \(i\) et un état \(\sigma\), l'entropie moyenne de \(i\) dans l'état \(\sigma\) est l'espérance de l'entropie après observation du caractère \(i\) :</p>\[H_i(\sigma)=\sum_{v\in V_i}P^\sigma(C_i=v)\,H(\sigma[i:=v]).\]<p>Les termes pour lesquels \(P^\sigma(C_i=v)=0\) sont comptés comme nuls.</p></div><details><summary><span class="n">Q13</span><div class="en"><p>Écrire une fonction <code>score_caractere : etat -&gt; caractere -&gt; float</code> qui renvoie l'entropie moyenne d'un caractère dans un état donné.</p></div><span class="see">Correction</span></summary><div class="sol"><details class="rap"><summary><span><b>Définitions utilisées ici</b> : <code>caractere</code>, <code>valeur</code>, <code>num</code>, <code>mesure</code>, <code>espece</code>, <code>etat</code>, <code>noeud</code> (énoncé) ; <code>proba_de</code>, <code>somme_ponderee</code>, <code>repondere</code> (question 5) ; <code>proba_espece</code>, <code>proba_etat</code> (question 6) ; <code>reponse</code> (question 7)</span><span class="see">Voir le code</span></summary><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+
+type valeur = int
+
+(* num.(i) : nombre de valeurs possibles du caractère i (ici, l&#x27;exemple) *)
+let num = [|2; 2|]
+
+(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list
+
+type espece = { name : string; mesures : valeur mesure array }
+
+type etat = espece mesure
+
+let proba_de (x : &#x27;x) (mu : &#x27;x mesure) : float =
+  try List.assoc x mu with Not_found -&gt; 0.
+
+let somme_ponderee (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : float =
+  List.fold_left (fun acc (x, p) -&gt; acc +. p *. f x) 0. mu
+
+let repondere (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : &#x27;x mesure =
+  List.filter (fun (_, p) -&gt; p &gt; 0.) (List.map (fun (x, p) -&gt; (x, p *. f x)) mu)
+
+let proba_espece (s : espece) (i : caractere) (v : valeur) : float =
+  proba_de v s.mesures.(i)
+
+let proba_etat (sigma : etat) (i : caractere) (v : valeur) : float =
+  somme_ponderee sigma (fun s -&gt; proba_espece s i v)
+
+let reponse (sigma : etat) (i : caractere) (v : valeur) : etat =
+  let p = proba_etat sigma i v in
+  if p = 0. then failwith &quot;observation impossible&quot;
+  else repondere sigma (fun s -&gt; proba_espece s i v /. p)
+
+type noeud = { caractere : caractere; enfants : (float * arbre) array }
+and arbre =
+  | Noeud of noeud      (* question posée sur un caractère *)
+  | Feuille of etat     (* fin : l&#x27;état obtenu *)
+  | Impossible          (* réponse de probabilité nulle *)</code></pre></details><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let entropie (mu : &#x27;x mesure) : float =
+  -. List.fold_left (fun acc (_, p) -&gt; acc +. p *. log p) 0. mu
+
+let score_caractere (sigma : etat) (i : caractere) : float =
+  let s = ref 0. in
+  for v = 0 to num.(i) - 1 do
+    let p = proba_etat sigma i v in
+    if p &gt; 0. then s := !s +. p *. entropie (reponse sigma i v)
+  done;
+  !s</code></pre><p>Les valeurs de probabilité nulle ne contribuent pas (et l'état mis à jour n'y est pas défini). La liste ne contient que des poids non nuls, donc <code>log</code> est bien défini.</p></div></details><details><summary><span class="n">Q14</span><div class="en"><p>Écrire une fonction <code>glouton : etat -&gt; arbre</code> qui construit un arbre de décision ainsi : le caractère placé à la racine est celui qui minimise l'entropie moyenne, puis on procède récursivement de la même façon pour les sous-arbres.</p></div><span class="see">Correction</span></summary><div class="sol"><details class="rap"><summary><span><b>Définitions utilisées ici</b> : <code>caractere</code>, <code>valeur</code>, <code>num</code>, <code>caracteres</code>, <code>mesure</code>, <code>espece</code>, <code>etat</code>, <code>noeud</code> (énoncé) ; <code>proba_de</code>, <code>somme_ponderee</code>, <code>repondere</code> (question 5) ; <code>proba_espece</code>, <code>proba_etat</code> (question 6) ; <code>reponse</code> (question 7) ; <code>est_dirac</code> (question 10) ; <code>argmin</code> (question 11) ; <code>entropie</code>, <code>score_caractere</code> (question 13)</span><span class="see">Voir le code</span></summary><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+
+type valeur = int
+
+(* num.(i) : nombre de valeurs possibles du caractère i (ici, l&#x27;exemple) *)
+let num = [|2; 2|]
+
+(* liste de tous les caractères : [0; 1; ...] *)
+let caracteres : caractere list = List.init (Array.length num) (fun i -&gt; i)
+
+(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list
+
+type espece = { name : string; mesures : valeur mesure array }
+
+type etat = espece mesure
+
+let proba_de (x : &#x27;x) (mu : &#x27;x mesure) : float =
+  try List.assoc x mu with Not_found -&gt; 0.
+
+let somme_ponderee (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : float =
+  List.fold_left (fun acc (x, p) -&gt; acc +. p *. f x) 0. mu
+
+let repondere (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : &#x27;x mesure =
+  List.filter (fun (_, p) -&gt; p &gt; 0.) (List.map (fun (x, p) -&gt; (x, p *. f x)) mu)
+
+let proba_espece (s : espece) (i : caractere) (v : valeur) : float =
+  proba_de v s.mesures.(i)
+
+let proba_etat (sigma : etat) (i : caractere) (v : valeur) : float =
+  somme_ponderee sigma (fun s -&gt; proba_espece s i v)
+
+let reponse (sigma : etat) (i : caractere) (v : valeur) : etat =
+  let p = proba_etat sigma i v in
+  if p = 0. then failwith &quot;observation impossible&quot;
+  else repondere sigma (fun s -&gt; proba_espece s i v /. p)
+
+type noeud = { caractere : caractere; enfants : (float * arbre) array }
+and arbre =
+  | Noeud of noeud      (* question posée sur un caractère *)
+  | Feuille of etat     (* fin : l&#x27;état obtenu *)
+  | Impossible          (* réponse de probabilité nulle *)
+
+let est_dirac (sigma : etat) : bool = List.length sigma = 1
+
+let argmin (l : &#x27;x list) (f : &#x27;x -&gt; float) : &#x27;x =
+  match l with
+  | [] -&gt; failwith &quot;liste vide&quot;
+  | x :: reste -&gt;
+      fst (List.fold_left
+             (fun (best, fb) y -&gt; let fy = f y in if fy &lt; fb then (y, fy) else (best, fb))
+             (x, f x) reste)
+
+let entropie (mu : &#x27;x mesure) : float =
+  -. List.fold_left (fun acc (_, p) -&gt; acc +. p *. log p) 0. mu
+
+let score_caractere (sigma : etat) (i : caractere) : float =
+  let s = ref 0. in
+  for v = 0 to num.(i) - 1 do
+    let p = proba_etat sigma i v in
+    if p &gt; 0. then s := !s +. p *. entropie (reponse sigma i v)
+  done;
+  !s</code></pre></details><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let rec glouton_aux (sigma : etat) (cs : caractere list) : arbre =
+  if cs = [] || est_dirac sigma then Feuille sigma
+  else begin
+    let i = argmin cs (score_caractere sigma) in
+    let restants = List.filter (fun c -&gt; c &lt;&gt; i) cs in
+    Noeud { caractere = i;
+            enfants = Array.init num.(i) (fun v -&gt;
+              let p = proba_etat sigma i v in
+              if p = 0. then (p, Impossible)
+              else (p, glouton_aux (reponse sigma i v) restants)) }
+  end
+
+let glouton (sigma0 : etat) : arbre = glouton_aux sigma0 caracteres</code></pre><p>On s'arrête dès qu'une seule espèce reste : poser une question de plus ne peut qu'augmenter la hauteur.</p></div></details><div class="ctx"><p><strong>Un exemple où l'algorithme glouton n'est pas optimal.</strong> On prend deux caractères, avec \(V_0=V_1=\{\text{oui},\text{non}\}\), et trois espèces :</p>\[a=(\delta_{\text{oui}},\ 0{,}5\cdot\delta_{\text{oui}}+0{,}5\cdot\delta_{\text{non}}),\qquad b=(\delta_{\text{non}},\delta_{\text{oui}}),\qquad c=(\delta_{\text{non}},\delta_{\text{non}}).\]<p>L'état initial est \(\sigma_0\), avec \(a:20\,\%\), \(b:40\,\%\), \(c:40\,\%\).</p></div><details><summary><span class="n">Q15</span><div class="en"><p>Dessiner les arbres de décision possibles pour l'état \(\sigma_0\) et les caractères \(\{0,1\}\), et déterminer l'arbre optimal.</p></div><span class="see">Correction</span></summary><div class="sol"><p><strong>Racine 0.</strong> « oui » (20 %) : état \(\delta_a\) ; feuille, ou nœud 1 (oui 50 % feuille \(\delta_a\), non 50 % feuille \(\delta_a\)). « non » (80 %) : état \(\{b:\frac12,c:\frac12\}\), nœud 1 forcé : oui (50 %) donne \(\delta_b\), non (50 %) donne \(\delta_c\). Hauteurs : \(1+0{,}8\times1=1{,}8\) avec la feuille, \(1+0{,}2+0{,}8=2\) avec le nœud.</p><p><strong>Racine 1.</strong> « oui » : probabilité \(0{,}2\times0{,}5+0{,}4=0{,}5\), état \(\{a:0{,}2,\ b:0{,}8\}\), nœud 0 forcé (oui donne \(\delta_a\), non donne \(\delta_b\)). « non » : probabilité \(0{,}5\), état \(\{a:0{,}2,\ c:0{,}8\}\), nœud 0 forcé (oui donne \(\delta_a\), non donne \(\delta_c\)). Hauteur 2.</p><p>L'arbre optimal est celui de racine 0, avec une feuille \(\delta_a\) sous « oui » : hauteur moyenne 1,8.</p></div></details><details><summary><span class="n">Q16</span><div class="en"><p>Calculer les entropies moyennes \(H_0(\sigma_0)\) et \(H_1(\sigma_0)\). Que peut-on en conclure ? On admettra que \(\ln5&lt;\dfrac{12}{5}\ln2\).</p></div><span class="see">Correction</span></summary><div class="sol"><p>\(H_0(\sigma_0)=0{,}2\,H(\delta_a)+0{,}8\,H(\tfrac12,\tfrac12)=0{,}8\ln2=\tfrac45\ln2\).</p><p>\(H_1(\sigma_0)=0{,}5\,H(0{,}2;0{,}8)+0{,}5\,H(0{,}2;0{,}8)\) avec \(H(0{,}2;0{,}8)=0{,}2\ln5+0{,}8\ln\tfrac54=\ln5-\tfrac85\ln2\). Donc \(H_1=\ln5-\tfrac85\ln2\).</p><p>\(H_1&lt;H_0\iff\ln5<\tfrac85\ln2+\tfrac45\ln2=\tfrac{12}5\ln2\), vrai par l'énoncé. L'algorithme glouton choisit donc le caractère 1 à la racine et produit un arbre de hauteur 2, alors que l'optimum vaut 1,8 (Q15) : <strong>l'algorithme glouton n'est pas optimal</strong>.</p></div></details></section>
+<section id="p4"><h2>Partie IV : optimisation de l'algorithme naïf</h2><div class="ctx"><p>On veut améliorer l'algorithme naïf de la partie II sans construire la liste de tous les arbres. On utilise la fonction suivante, qui doit, pour un état \(\sigma\) et une liste de caractères \(C\), renvoyer \((t,h(t))\) où \(t\) est un arbre optimal pour \(C\) et \(\sigma\). Cette fonction <strong>n'est pas récursive</strong> : elle a un argument supplémentaire <code>oracle</code>, dont les appels pourront correspondre à des appels récursifs. On parle de <em>récursion ouverte</em>.</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code> 1  let arbre_optimal_avec_oracle
+ 2      (oracle : etat -&gt; caractere list -&gt; arbre * float)
+ 3      (etat : etat)
+ 4      (caracteres : caractere list) : arbre * float =
+ 5    if caracteres = [] then
+ 6      (Feuille etat, 0.)
+ 7    else
+ 8      let caracteres_a_tester = ref caracteres in
+ 9      let score_optimal = ref infinity in
+10      let arbre_optimal = ref None in
+11      while !caracteres_a_tester &lt;&gt; [] do
+12        let caractere = List.hd !caracteres_a_tester in
+13        let score_total = ref 1. in
+14        let enfants : (float * arbre) array =
+15          Array.init num.(caractere) (fun valeur -&gt;
+16            let p_valeur = proba_etat etat caractere valeur in
+17            let sous_arbre, score_sous_arbre =
+18              if p_valeur = 0. then Impossible, 0. else
+19                let etat&#x27; = reponse etat caractere valeur in
+20                let caracteres_restants =
+21                  List.filter (fun c -&gt; c &lt;&gt; caractere) caracteres
+22                in
+23                oracle etat&#x27; caracteres_restants
+24            in
+25            score_total := !score_total +. p_valeur *. score_sous_arbre;
+26            (p_valeur, sous_arbre))
+27        in
+28        if !score_total &lt; !score_optimal then
+29          (arbre_optimal := Some (Noeud {caractere = caractere; enfants = enfants});
+30           score_optimal := !score_total);
+31        caracteres_a_tester := List.tl !caracteres_a_tester
+32      done;
+33      match !arbre_optimal with
+34      | Some a -&gt; a, !score_optimal
+35      | None -&gt; assert false</code></pre></div><div class="defs"><b>Définitions de l'énoncé, utilisées dans cette partie</b><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>(* Donnée par l&#x27;énoncé (figure 1). oracle etat cs renvoie un arbre pour
+   etat et cs, avec sa hauteur moyenne ; la fonction essaie chaque caractère
+   à la racine et garde le meilleur. *)
+let arbre_optimal_avec_oracle oracle sigma cs =
+  if cs = [] then (Feuille sigma, 0.)
+  else begin
+    let essai i =
+      let restants = List.filter (fun c -&gt; c &lt;&gt; i) cs in
+      let score = ref 1. in
+      let enfants = Array.init num.(i) (fun v -&gt;
+          let p = proba_etat sigma i v in
+          if p = 0. then (p, Impossible)
+          else begin
+            let (t, h) = oracle (reponse sigma i v) restants in
+            score := !score +. p *. h;
+            (p, t)
+          end) in
+      (Noeud { caractere = i; enfants }, !score)
+    in
+    let essais = List.map essai cs in
+    List.fold_left (fun (t, h) (t&#x27;, h&#x27;) -&gt; if h&#x27; &lt; h then (t&#x27;, h&#x27;) else (t, h))
+      (List.hd essais) (List.tl essais)
+  end</code></pre></div><details><summary><span class="n">Q17</span><div class="en"><p>Donner des hypothèses (préconditions) aussi précises que possible sur les arguments \(C\), \(\sigma\) et <code>oracle</code> de la fonction <code>arbre_optimal_avec_oracle</code>, sous lesquelles elle termine toujours et renvoie bien \((t,h(t))\), où \(t\) est un arbre optimal pour \(C\) et \(\sigma\). Il est conseillé de réfléchir aux deux questions suivantes avant de répondre : on y démontre puis on y utilise la spécification énoncée ici.</p></div><span class="see">Correction</span></summary><div class="sol"><ul><li>\(\sigma\) est un état valide (mesure de masse 1, poids \(>0\), sans doublon) ;</li><li>\(C\) est une liste de caractères <strong>sans doublon</strong> ;</li><li>\(C=[\,]\) <strong>ou</strong> \(\sigma\) n'est pas une dirac (sinon la fonction renvoie un nœud, de hauteur \(\ge1\), alors que la feuille, de hauteur 0, est meilleure) ;</li><li><strong>l'oracle</strong> : pour tout \(i\in C\) et tout \(v\in V_i\) tel que \(P^\sigma(C_i=v)>0\), l'appel <code>oracle</code> \(\sigma[i:=v]\ (C\setminus\{i\})\) termine et renvoie \((t',h(t'))\) avec \(t'\) optimal pour \(C\setminus\{i\}\) et \(\sigma[i:=v]\) (où \(C\setminus\{i\}\) est la liste obtenue par <code>List.filter</code>).</li></ul><p>Sous ces hypothèses, la fonction termine et renvoie \((t,h(t))\) avec \(t\) optimal pour \(C\) et \(\sigma\).</p></div></details><details><summary><span class="n">Q18</span><div class="en"><p>Démontrer que la fonction vérifie cette spécification. On énoncera clairement l'invariant de boucle.</p></div><span class="see">Correction</span></summary><div class="sol"><p><strong>Cas \(C=[\,]\).</strong> Le seul arbre de décision est <code>Feuille</code> \(\sigma\) (un nœud exige un caractère de \(C\)), de hauteur 0 : correct.</p><p><strong>Lemme.</strong> Pour \(i\in C\), notons \(t_i\) le nœud construit aux lignes 14-27 et \(s_i\) la valeur finale de <code>score_total</code>. Alors \(t_i\) est un arbre de décision pour \(C\) et \(\sigma\), \(h(t_i)=s_i\), et \(s_i\le h(t)\) pour tout arbre de décision \(t\) de racine \(i\).</p><p><em>Preuve.</em> Le tableau a <code>num.(i)</code> cases. Pour chaque \(v\), si \(p_v=0\) l'enfant est Impossible ; sinon c'est \(t'_v\), optimal pour \(C\setminus\{i\}\) et \(\sigma[i:=v]\) par l'hypothèse sur l'oracle, donc un arbre de décision. \(t_i\) vérifie la définition, et \(s_i=1+\sum_vp_vh(t'_v)=h(t_i)\) (les cas \(p_v=0\) ajoutent 0). Si \(t\) est un arbre de décision de racine \(i\) d'enfants \(u_v\), alors pour \(p_v>0\), \(u_v\) est un arbre de décision pour les mêmes paramètres que \(t'_v\), donc \(h(u_v)\ge h(t'_v)\), et \(h(t)=1+\sum p_vh(u_v)\ge s_i\) car \(p_v\ge0\).</p><p><strong>Invariant de boucle</strong> (ligne 11). Soit \(D\) la liste des caractères déjà traités, de sorte que \(C=D\) @ <code>!caracteres_a_tester</code>. Si \(D=[\,]\) : <code>score_optimal</code> \(=+\infty\) et <code>arbre_optimal</code> \(=\) None. Sinon : <code>arbre_optimal</code> \(=\) Some \(t\), avec \(t\in\{t_i:i\in D\}\) et \(h(t)=\) <code>score_optimal</code> \(=\min_{i\in D}s_i\).</p><p>Initialisation : \(D=[\,]\), vrai. Conservation : on traite \(i=\) tête de la liste ; si \(s_i<\) <code>score_optimal</code>, on remplace par \((t_i,s_i)\), sinon on garde : dans les deux cas le minimum sur \(D\cup\{i\}\) est mis à jour (et comme \(s_i<+\infty\), le premier tour remplit toujours <code>arbre_optimal</code>). Puis on retire \(i\) de la liste.</p><p><strong>Terminaison</strong> : la longueur de <code>caracteres_a_tester</code> décroît strictement à chaque tour ; chaque tour fait un nombre fini d'appels à l'oracle, qui terminent par hypothèse.</p><p><strong>Conclusion.</strong> En sortie, \(D=C\neq[\,]\) : on renvoie \((t,h(t))\) avec \(h(t)=\min_{i\in C}s_i\). Tout arbre de décision pour \(C\) et \(\sigma\) est un nœud (\(\sigma\) n'est pas une dirac et \(C\neq[\,]\), donc pas de feuille ; et ce n'est pas Impossible) dont la racine est dans \(C\) : par le lemme, sa hauteur est \(\ge\min_is_i\). Donc \(t\) est optimal, et le <code>assert false</code> n'est jamais atteint.</p></div></details><details><summary><span class="n">Q19</span><div class="en"><p>Écrire une fonction récursive <code>arbre_optimal : etat -&gt; caractere list -&gt; arbre * float</code>, fondée sur <code>arbre_optimal_avec_oracle</code>, qui renvoie un arbre de décision optimal et sa hauteur moyenne pour un état et une liste de caractères donnés. Donner sa spécification et montrer qu'elle la vérifie.</p></div><span class="see">Correction</span></summary><div class="sol"><details class="rap"><summary><span><b>Définitions utilisées ici</b> : <code>caractere</code>, <code>valeur</code>, <code>num</code>, <code>mesure</code>, <code>espece</code>, <code>etat</code>, <code>noeud</code>, <code>arbre_optimal_avec_oracle</code> (énoncé) ; <code>proba_de</code>, <code>somme_ponderee</code>, <code>repondere</code> (question 5) ; <code>proba_espece</code>, <code>proba_etat</code> (question 6) ; <code>reponse</code> (question 7) ; <code>est_dirac</code> (question 10)</span><span class="see">Voir le code</span></summary><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+
+type valeur = int
+
+(* num.(i) : nombre de valeurs possibles du caractère i (ici, l&#x27;exemple) *)
+let num = [|2; 2|]
+
+(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list
+
+type espece = { name : string; mesures : valeur mesure array }
+
+type etat = espece mesure
+
+let proba_de (x : &#x27;x) (mu : &#x27;x mesure) : float =
+  try List.assoc x mu with Not_found -&gt; 0.
+
+let somme_ponderee (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : float =
+  List.fold_left (fun acc (x, p) -&gt; acc +. p *. f x) 0. mu
+
+let repondere (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : &#x27;x mesure =
+  List.filter (fun (_, p) -&gt; p &gt; 0.) (List.map (fun (x, p) -&gt; (x, p *. f x)) mu)
+
+let proba_espece (s : espece) (i : caractere) (v : valeur) : float =
+  proba_de v s.mesures.(i)
+
+let proba_etat (sigma : etat) (i : caractere) (v : valeur) : float =
+  somme_ponderee sigma (fun s -&gt; proba_espece s i v)
+
+let reponse (sigma : etat) (i : caractere) (v : valeur) : etat =
+  let p = proba_etat sigma i v in
+  if p = 0. then failwith &quot;observation impossible&quot;
+  else repondere sigma (fun s -&gt; proba_espece s i v /. p)
+
+type noeud = { caractere : caractere; enfants : (float * arbre) array }
+and arbre =
+  | Noeud of noeud      (* question posée sur un caractère *)
+  | Feuille of etat     (* fin : l&#x27;état obtenu *)
+  | Impossible          (* réponse de probabilité nulle *)
+
+let est_dirac (sigma : etat) : bool = List.length sigma = 1
+
+(* Donnée par l&#x27;énoncé (figure 1). oracle etat cs renvoie un arbre pour
+   etat et cs, avec sa hauteur moyenne ; la fonction essaie chaque caractère
+   à la racine et garde le meilleur. *)
+let arbre_optimal_avec_oracle oracle sigma cs =
+  if cs = [] then (Feuille sigma, 0.)
+  else begin
+    let essai i =
+      let restants = List.filter (fun c -&gt; c &lt;&gt; i) cs in
+      let score = ref 1. in
+      let enfants = Array.init num.(i) (fun v -&gt;
+          let p = proba_etat sigma i v in
+          if p = 0. then (p, Impossible)
+          else begin
+            let (t, h) = oracle (reponse sigma i v) restants in
+            score := !score +. p *. h;
+            (p, t)
+          end) in
+      (Noeud { caractere = i; enfants }, !score)
+    in
+    let essais = List.map essai cs in
+    List.fold_left (fun (t, h) (t&#x27;, h&#x27;) -&gt; if h&#x27; &lt; h then (t&#x27;, h&#x27;) else (t, h))
+      (List.hd essais) (List.tl essais)
+  end</code></pre></details><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let rec arbre_optimal (sigma : etat) (cs : caractere list) : arbre * float =
+  if est_dirac sigma then (Feuille sigma, 0.)
+  else arbre_optimal_avec_oracle arbre_optimal sigma cs</code></pre><p><strong>Spécification</strong> : pour un état valide \(\sigma\) et une liste \(C\) sans doublon, l'appel termine et renvoie \((t,h(t))\) avec \(t\) optimal pour \(C\) et \(\sigma\).</p><p><strong>Preuve</strong> par récurrence forte sur \(|C|\).</p><ul><li>Si \(\sigma\) est une dirac : la feuille est un arbre de décision de hauteur 0, et toute hauteur est \(\ge0\) (somme de termes positifs) : elle est optimale.</li><li>Sinon, les préconditions de Q17 sont vérifiées : \(\sigma\) n'est pas une dirac ; et l'oracle (<code>arbre_optimal</code> elle-même) n'est appelé que sur des états valides \(\sigma[i:=v]\) (avec \(P^\sigma(C_i=v)>0\)) et des listes \(C\setminus\{i\}\) sans doublon de longueur \(|C|-1\), sur lesquelles il satisfait la spécification par hypothèse de récurrence. Par Q18, le résultat est correct. Le cas \(|C|=0\) n'appelle pas l'oracle, ce qui initialise la récurrence.</li></ul></div></details><details><summary><span class="n">Q20</span><div class="en"><p>On veut interrompre la construction d'un arbre dès que son score dépasse celui du meilleur arbre déjà trouvé. Écrire pour cela une fonction</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>val arbre_optimal_opt : etat -&gt; caractere list -&gt; float -&gt; (arbre * float) option</code></pre><p>dont le dernier argument est le score à ne pas dépasser. Elle renvoie <code>None</code> si tous les arbres de décision possibles ont une hauteur moyenne supérieure à ce score, et sinon un arbre optimal de hauteur moyenne inférieure, avec cette hauteur. La preuve de correction n'est pas demandée.</p></div><span class="see">Correction</span></summary><div class="sol"><details class="rap"><summary><span><b>Définitions utilisées ici</b> : <code>caractere</code>, <code>valeur</code>, <code>num</code>, <code>caracteres</code>, <code>mesure</code>, <code>espece</code>, <code>etat</code>, <code>noeud</code> (énoncé) ; <code>proba_de</code>, <code>somme_ponderee</code>, <code>repondere</code> (question 5) ; <code>proba_espece</code>, <code>proba_etat</code> (question 6) ; <code>reponse</code> (question 7) ; <code>est_dirac</code> (question 10)</span><span class="see">Voir le code</span></summary><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type caractere = int
+
+type valeur = int
+
+(* num.(i) : nombre de valeurs possibles du caractère i (ici, l&#x27;exemple) *)
+let num = [|2; 2|]
+
+(* liste de tous les caractères : [0; 1; ...] *)
+let caracteres : caractere list = List.init (Array.length num) (fun i -&gt; i)
+
+(* mesure : liste de couples (x, poids de x), poids &gt; 0, sans doublon *)
+type &#x27;x mesure = (&#x27;x * float) list
+
+type espece = { name : string; mesures : valeur mesure array }
+
+type etat = espece mesure
+
+let proba_de (x : &#x27;x) (mu : &#x27;x mesure) : float =
+  try List.assoc x mu with Not_found -&gt; 0.
+
+let somme_ponderee (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : float =
+  List.fold_left (fun acc (x, p) -&gt; acc +. p *. f x) 0. mu
+
+let repondere (mu : &#x27;x mesure) (f : &#x27;x -&gt; float) : &#x27;x mesure =
+  List.filter (fun (_, p) -&gt; p &gt; 0.) (List.map (fun (x, p) -&gt; (x, p *. f x)) mu)
+
+let proba_espece (s : espece) (i : caractere) (v : valeur) : float =
+  proba_de v s.mesures.(i)
+
+let proba_etat (sigma : etat) (i : caractere) (v : valeur) : float =
+  somme_ponderee sigma (fun s -&gt; proba_espece s i v)
+
+let reponse (sigma : etat) (i : caractere) (v : valeur) : etat =
+  let p = proba_etat sigma i v in
+  if p = 0. then failwith &quot;observation impossible&quot;
+  else repondere sigma (fun s -&gt; proba_espece s i v /. p)
+
+type noeud = { caractere : caractere; enfants : (float * arbre) array }
+and arbre =
+  | Noeud of noeud      (* question posée sur un caractère *)
+  | Feuille of etat     (* fin : l&#x27;état obtenu *)
+  | Impossible          (* réponse de probabilité nulle *)
+
+let est_dirac (sigma : etat) : bool = List.length sigma = 1</code></pre></details><p>Convention : on renvoie <code>None</code> si tous les arbres de décision ont une hauteur \(\ge\) <code>borne</code>, et sinon <code>Some (t, h(t))</code> avec \(t\) optimal (donc \(h(t)&lt;\) <code>borne</code>).</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>let rec arbre_optimal_opt (sigma : etat) (cs : caractere list) (borne : float)
+    : (arbre * float) option =
+  if est_dirac sigma || cs = [] then
+    (if 0. &lt; borne then Some (Feuille sigma, 0.) else None)
+  else begin
+    let meilleur = ref None in
+    let seuil = ref borne in              (* il faut faire strictement mieux *)
+    List.iter
+      (fun i -&gt;
+        let restants = List.filter (fun c -&gt; c &lt;&gt; i) cs in
+        let enfants = Array.make num.(i) (0., Impossible) in
+        let score = ref 1. in             (* minorant de la hauteur du noeud *)
+        let ok = ref (!score &lt; !seuil) in
+        let v = ref 0 in
+        while !ok &amp;&amp; !v &lt; num.(i) do
+          let p = proba_etat sigma i !v in
+          if p &gt; 0. then begin
+            (* il faut  score + p * h(enfant) &lt; seuil *)
+            match arbre_optimal_opt (reponse sigma i !v) restants ((!seuil -. !score) /. p) with
+            | None -&gt; ok := false         (* ce noeud ne peut pas battre le seuil *)
+            | Some (t, h) -&gt;
+                enfants.(!v) &lt;- (p, t);
+                score := !score +. p *. h
+          end;
+          incr v
+        done;
+        if !ok &amp;&amp; !score &lt; !seuil then begin
+          meilleur := Some (Noeud { caractere = i; enfants }, !score);
+          seuil := !score
+        end)
+      cs;
+    !meilleur
+  end
+
+let arbre_optimal_complet (sigma0 : etat) : arbre =
+  match arbre_optimal_opt sigma0 caracteres infinity with
+  | Some (t, _) -&gt; t
+  | None -&gt; assert false</code></pre><p>Idées : <code>score</code> est un minorant de la hauteur du nœud en construction (les enfants pas encore traités ajoutent une quantité \(\ge0\)) ; on abandonne la racine \(i\) dès qu'il dépasse le seuil. Chaque sous-appel reçoit la borne qu'il doit battre pour que le nœud reste meilleur. Le seuil diminue chaque fois qu'on trouve un meilleur arbre, ce qui élague davantage les caractères suivants.</p></div></details></section>
+<section id="p5"><h2>Partie V : observations complexes et formules logiques</h2><div class="ctx"><p>On représente des observations complexes par des formules logiques, par exemple « la fleur est bleue et a cinq pétales ».</p><p><strong>Formules.</strong> L'ensemble des formules est le plus petit ensemble tel que :</p><ul><li>\(c_i\in V\) est une formule (dite <em>atomique</em>) pour tout caractère \(i\) et toute partie \(V\subseteq V_i\) : elle signifie que le caractère \(i\) prend une valeur dans \(V\) ;</li><li>si \(\varphi_1,\dots,\varphi_m\) sont des formules, avec \(m\ge0\), alors \(\varphi_1\wedge\dots\wedge\varphi_m\) et \(\varphi_1\vee\dots\vee\varphi_m\) sont des formules.</li></ul><p>La disjonction vide est notée \(\bot\) (formule fausse) et la conjonction vide est notée \(\top\) (formule vraie). Par exemple, \(c_1\in\{\text{bleu}\}\wedge c_0\in\{5\}\) signifie « la fleur est bleue et a cinq pétales ». Si \(V_i=\{0,1,2,3,4\}\), la formule \(c_i\in\{1\}\wedge c_i\in\{2,3\}\) est contradictoire.</p><p><strong>Taille.</strong> On pose \(|c_i\in V|=1+|V|\) et</p>\[|\varphi_1\wedge\dots\wedge\varphi_m|=|\varphi_1\vee\dots\vee\varphi_m|=1+m+\sum_{1\le i\le m}|\varphi_i|.\]<p><strong>Modèles déterministes.</strong> Un modèle déterministe est un élément \(\vec v=(v_0,\dots,v_{N-1})\) de \(\vec V=V_0\times\dots\times V_{N-1}\). On définit la relation « \(\vec v\) satisfait \(\varphi\) », notée \(\vec v\models\varphi\), par :</p><ul><li>\(\vec v\models c_i\in V\) si et seulement si \(v_i\in V\) ;</li><li>\(\vec v\models\varphi_1\wedge\dots\wedge\varphi_m\) si et seulement si \(\vec v\models\varphi_k\) pour tout \(k\in\{1,\dots,m\}\) ;</li><li>\(\vec v\models\varphi_1\vee\dots\vee\varphi_m\) si et seulement si \(\vec v\models\varphi_k\) pour au moins un \(k\in\{1,\dots,m\}\).</li></ul><p><strong>Modèles probabilistes.</strong> Un modèle probabiliste est un élément \(\vec d=(d_0,\dots,d_{N-1})\) de \(\mathcal D(V_0)\times\dots\times\mathcal D(V_{N-1})\) : les valeurs des caractères sont aléatoires et indépendantes. La probabilité que \(\vec d\) satisfasse \(\varphi\) est</p>\[P(\vec d\models\varphi)=\sum_{\vec v\in\vec V,\ \vec v\models\varphi}\ \prod_{0\le i&lt;N}d_i(v_i).\]</div><details><summary><span class="n">Q21</span><div class="en"><p>Pour deux formules \(\varphi\) et \(\psi\), montrer l'équivalence entre :</p><ul><li>pour tout modèle déterministe \(\vec v\), \(\vec v\models\varphi\) si et seulement si \(\vec v\models\psi\) ;</li><li>pour tout modèle probabiliste \(\vec d\), \(P(\vec d\models\varphi)=P(\vec d\models\psi)\).</li></ul></div><span class="see">Correction</span></summary><div class="sol"><p>Notons \(M(\varphi)=\{\vec v:\vec v\models\varphi\}\). Alors \(P(\vec d\models\varphi)=\sum_{\vec v\in M(\varphi)}\prod_id_i(v_i)\).</p><p>(1 ⇒ 2) Si \(M(\varphi)=M(\psi)\), les deux sommes portent sur le même ensemble : \(P(\vec d\models\varphi)=P(\vec d\models\psi)\) pour tout \(\vec d\).</p><p>(2 ⇒ 1) Soit \(\vec v\) un modèle déterministe ; prenons \(\vec d=(\delta_{v_0},\dots,\delta_{v_{N-1}})\). Pour \(\vec w\neq\vec v\), \(\prod_i\delta_{v_i}(w_i)=0\), et pour \(\vec w=\vec v\) il vaut 1. Donc \(P(\vec d\models\varphi)=1\) si \(\vec v\models\varphi\), 0 sinon. L'égalité des probabilités donne \(\vec v\models\varphi\iff\vec v\models\psi\).</p></div></details><div class="ctx"><p>On dit que \(\varphi\) et \(\psi\) sont <em>équivalentes</em>, et on note \(\varphi\equiv\psi\), lorsque ces propriétés sont vraies.</p><p>En OCaml, on représente les formules par le type suivant, où les listes de valeurs sont sans doublon. Un modèle déterministe (respectivement probabiliste) est un tableau de \(N\) valeurs (respectivement de \(N\) distributions).</p><pre style="color:#121629;background:#f4f5fa;padding:10px 12px;border-radius:6px;overflow-x:auto;font-size:13px;line-height:1.45"><code>type formule =
+  | Feuille of caractere * valeur list
+  | Conjonction of formule list
+  | Disjonction of formule list</code></pre><p>On note \(K=\max_{0\le i&lt;N}|V_i|\) le plus grand cardinal des \(V_i\).</p></div><details><summary><span class="n">Q22</span><div class="en"><p>On considère l'algorithme qui, pour un modèle probabiliste \(\vec d\) et une formule \(\varphi\), calcule \(P(\vec d\models\varphi)\) en suivant naïvement la définition. Quelle est sa complexité temporelle en fonction de \(N\), \(K\) et \(|\varphi|\) ? Un programme détaillé n'est pas demandé, mais on décrira ce qui est nécessaire pour justifier la complexité.</p></div><span class="see">Correction</span></summary><div class="sol"><p>On énumère tous les modèles déterministes \(\vec v\in V_0\times\cdots\times V_{N-1}\) : au plus \(K^N\) (par exemple avec un compteur en base mixte). Pour chacun :</p><ul><li>on teste \(\vec v\models\varphi\) par un parcours récursif de la formule : une feuille \(c_i\in V\) coûte \(O(|V|)\) (accès à \(v_i\) dans un tableau, puis recherche dans la liste \(V\)), un connecteur coûte \(O(m)\) plus ses sous-formules ; le total est \(O(|\varphi|)\) d'après la définition de la taille ;</li><li>si oui, on calcule \(\prod_id_i(v_i)\) : \(N\) recherches dans des listes de taille \(\le K\), soit \(O(NK)\).</li></ul><p>Complexité : \(O\big(K^N(|\varphi|+NK)\big)\), exponentielle en \(N\).</p></div></details><div class="ctx"><p>On cherche maintenant une méthode dont la complexité ne dépend pas de \(N\). Une <em>clause</em> est une conjonction de formules atomiques qui portent sur des caractères <strong>deux à deux différents</strong>. Ainsi \(c_1\in\{\text{bleu}\}\wedge c_0\in\{5\}\) est une clause, mais pas \(c_i\in\{1\}\wedge c_i\in\{2,3\}\).</p></div><details><summary><span class="n">Q23</span><div class="en"><p>Décrire un algorithme qui, pour un modèle probabiliste \(\vec d\) et une clause \(\varphi\), calcule \(P(\vec d\models\varphi)\) avec une complexité qui dépend de \(K\) et \(|\varphi|\) mais pas de \(N\). Justifier sa correction et sa complexité. Un programme OCaml détaillé n'est pas nécessaire.</p></div><span class="see">Correction</span></summary><div class="sol"><p>Soit \(\varphi=(c_{i_1}\in A_1)\wedge\cdots\wedge(c_{i_m}\in A_m)\) avec des \(i_k\) distincts. Alors</p>\[P(\vec d\models\varphi)=\prod_{k=1}^m d_{i_k}(A_k),\qquad d_i(A)=\sum_{v\in A}d_i(v).\]<p><strong>Correction.</strong> \(\vec v\models\varphi\) si et seulement si \(v_{i_k}\in A_k\) pour tout \(k\), sans contrainte sur les autres coordonnées. La somme des produits sur cet ensemble produit se factorise en produit des sommes : chaque coordonnée \(i_k\) donne \(d_{i_k}(A_k)\), et chaque autre coordonnée \(i\) donne \(\sum_{v\in V_i}d_i(v)=1\). C'est là que l'on utilise que les caractères sont distincts.</p><p><strong>Algorithme et coût.</strong> Pour chaque atome, on accède à \(d_{i_k}\) dans le tableau en \(O(1)\), puis pour chaque \(v\in A_k\) on cherche son poids dans la liste de \(d_{i_k}\) (taille \(\le K\)) : \(O(K|A_k|)\). Total \(O\big(K\sum_k|A_k|\big)=O(K|\varphi|)\), sans dépendance en \(N\). (La clause vide \(\top\) donne 1.)</p></div></details><details><summary><span class="n">Q24</span><div class="en"><p>Soient deux clauses \(\varphi\) et \(\psi\). Montrer que \(\varphi\wedge\psi\) est équivalente à une clause, que l'on notera \(\overline{\varphi\wedge\psi}\).</p></div><span class="see">Correction</span></summary><div class="sol"><p>Soient \(\varphi=\bigwedge_k(c_{i_k}\in A_k)\) et \(\psi=\bigwedge_l(c_{j_l}\in B_l)\). On définit \(\varphi\otimes\psi\) comme la conjonction des atomes suivants :</p><ul><li>\(c_i\in A\cap B\) pour chaque caractère \(i\) présent dans les deux (\(c_i\in A\) dans \(\varphi\), \(c_i\in B\) dans \(\psi\)) ;</li><li>les atomes de \(\varphi\) et de \(\psi\) sur les autres caractères, tels quels.</li></ul><p>Chaque caractère y apparaît une fois : c'est une clause (éventuellement avec \(A\cap B=\varnothing\), ce qui est un atome autorisé). Pour tout modèle déterministe, \(\vec v\models\varphi\wedge\psi\) si et seulement si tous les atomes de \(\varphi\) et de \(\psi\) sont vrais ; et \(v_i\in A\) et \(v_i\in B\) équivaut à \(v_i\in A\cap B\). Donc \(\varphi\wedge\psi\equiv\varphi\otimes\psi\) (au sens déterministe, donc au sens de Q21).</p></div></details><details><summary><span class="n">Q25</span><div class="en"><p>Montrer que, pour toute formule \(\varphi\), il existe \(m\ge0\) et des clauses \(\varphi_1,\dots,\varphi_m\) telles que \(\varphi\equiv\varphi_1\vee\dots\vee\varphi_m\).</p></div><span class="see">Correction</span></summary><div class="sol"><p>Par induction sur la structure de \(\varphi\).</p><ul><li><strong>Atome</strong> \(c_i\in V\) : c'est une clause (\(m=1\)).</li><li><strong>Disjonction</strong> \(\varphi_1\vee\cdots\vee\varphi_m\) : par hypothèse, \(\varphi_k\equiv\bigvee_a\gamma_{k,a}\) ; on réunit toutes les clauses : \(\varphi\equiv\bigvee_{k,a}\gamma_{k,a}\). Pour \(m=0\), \(\bot\) est la disjonction vide de clauses.</li><li><strong>Conjonction</strong> : pour \(m=0\), \(\top\) est la clause vide. Pour deux formules, \(\big(\bigvee_a\alpha_a\big)\wedge\big(\bigvee_b\beta_b\big)\equiv\bigvee_{a,b}(\alpha_a\wedge\beta_b)\equiv\bigvee_{a,b}\alpha_a\otimes\beta_b\) par distributivité (vraie sur les modèles déterministes : \(\vec v\) satisfait le membre gauche si et seulement s'il satisfait un \(\alpha_a\) et un \(\beta_b\)) et par Q24. Pour \(m\) formules, on applique ce cas \(m-1\) fois (la conjonction est associative sur les modèles déterministes).</li></ul></div></details><details><summary><span class="n">Q26</span><div class="en"><p>Décrire un algorithme qui, pour un modèle probabiliste \(\vec d\) et une formule \(\varphi\) quelconque, calcule \(P(\vec d\models\varphi)\) avec une complexité temporelle, éventuellement non polynomiale, qui dépend de \(K\) et \(|\varphi|\) mais pas de \(N\). En pratique, il y a beaucoup de caractères, peu de valeurs par caractère, et les formules sont courtes.</p></div><span class="see">Correction</span></summary><div class="sol"><p><strong>Étape 1.</strong> On calcule une forme \(\varphi\equiv\gamma_1\vee\cdots\vee\gamma_m\) en suivant la preuve de Q25. Le nombre de clauses vérifie \(m(\varphi)\le2^{|\varphi|}\) (récurrence : un produit pour \(\wedge\), une somme pour \(\vee\), et \(2^a+2^b\le2^{a+b}\) pour \(a,b\ge1\)). Chaque clause porte sur des caractères apparaissant dans \(\varphi\), au plus un atome par caractère, de taille \(\le K+1\) : sa taille est \(O(K|\varphi|)\).</p><p><strong>Étape 2.</strong> \(P(\vec d\models\cdot)\) est la probabilité d'un événement sous la loi produit \(\prod_id_i\). Par la formule d'inclusion-exclusion :</p>\[P(\vec d\models\gamma_1\vee\cdots\vee\gamma_m)=\sum_{\varnothing\neq J\subset\{1..m\}}(-1)^{|J|+1}\,P\Big(\vec d\models\bigotimes_{k\in J}\gamma_k\Big),\]<p>où chaque terme est une clause (Q24) dont on calcule la probabilité par Q23.</p><p><strong>Coût.</strong> \(2^m\) sous-ensembles, chacun en temps polynomial en \(m\), \(K\), \(|\varphi|\) : au total une fonction (doublement exponentielle) de \(K\) et \(|\varphi|\) seulement, sans \(N\).</p><p><strong>Variante plus simple et plus rapide.</strong> Seuls les caractères présents dans \(\varphi\) (au plus \(|\varphi|\)) comptent : les autres se somment à 1 comme en Q23. On énumère donc seulement les valeurs de ces caractères : \(K^{|\varphi|}\) affectations, chacune testée en \(O(|\varphi|)\) et pondérée en \(O(K|\varphi|)\), soit \(O(K^{|\varphi|+1}|\varphi|)\), toujours indépendant de \(N\).</p></div></details></section>
+ <p class="src">Énoncé : concours X-ENS 2025, filières MP-MPI, épreuve d'informatique A. Corrigé détaillé.</p>
+</div></main>
+
+<footer><div class="w">Corrigés de concours des classes préparatoires</div></footer>
+<script src="../../../nom.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const all=()=>document.querySelectorAll("section>details");
+document.getElementById("openAll").addEventListener("click",()=>all().forEach(d=>d.open=true));
+document.getElementById("closeAll").addEventListener("click",()=>all().forEach(d=>d.open=false));
+const math=()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false})};
+if(document.readyState==="complete")math();else window.addEventListener("load",math);
+}
+</script>
+</body>
+</html>
